@@ -167,6 +167,11 @@ Pour chaque nouveau projet : un carnet d'histoire tenu à jour dès le jour 1, e
 Vérification passée du premier coup : version 1.0 « Prête pour la distribution », publiée automatiquement sur
 l'App Store (France, Belgique, Suisse, Luxembourg, Canada). 28 jours après la première idée.
 
+## Bilan à un mois ✅ (16/12/2026)
+13 comptes, 11 onboardings, 3 personnes ont utilisé l'app (Stachmou : 15 matins), 0 abonné, personne d'actif depuis le
+07/12. Les inconnus s'arrêtent tous au paywall. Proposition : premier défi offert avant de payer + contenu quotidien.
+→ Détails : [26-bilan-un-mois.md](26-bilan-un-mois.md)
+
 ## Étape 15 — Compte Apple Developer + premier build EAS (à faire)
 
 ## Analyse des concurrents — faite ✅ (28/10/2026)
