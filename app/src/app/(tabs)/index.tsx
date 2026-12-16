@@ -13,6 +13,7 @@ import { ensureAlarmPermissionAsync, scheduleAlarms } from '@/lib/alarm';
 import { EXERCISE_LABELS, formatTime } from '@/lib/exercises';
 import { MASCOT_LEVELS } from '@/lib/mascot';
 import { getXp, rankFor } from '@/lib/progress';
+import { useProStatus } from '@/lib/purchases';
 import { canSayGoodnight, sayGoodnight, type GoodnightResult } from '@/lib/sleep';
 import { getJokerCount, getSettings, getStreak, isTodayCompleted } from '@/lib/storage';
 import { colors, fonts } from '@/lib/theme';
@@ -33,6 +34,7 @@ export default function AlarmScreen() {
   const [data, setData] = useState(load);
   const [hop, setHop] = useState(0);
   const [goodnight, setGoodnight] = useState<GoodnightResult | null>(null);
+  const nightLocked = useProStatus() === false;
 
   useFocusEffect(
     useCallback(() => {
@@ -108,7 +110,11 @@ export default function AlarmScreen() {
                     : 'La marmotte de nuit s’affiche dans l’app installée sur ton iPhone.'}
               </Body>
             ) : (
-              <GhostButton label="Bonne nuit 🌙" onPress={onGoodnight} />
+              // The night marmot on the lock screen is part of Debout Pro.
+              <GhostButton
+                label={nightLocked ? 'Bonne nuit 🌙 · Pro' : 'Bonne nuit 🌙'}
+                onPress={nightLocked ? () => router.push('/paywall') : onGoodnight}
+              />
             ))}
           <PrimaryButton
             label={doneToday ? 'Refaire une série bonus' : 'Lancer le défi'}

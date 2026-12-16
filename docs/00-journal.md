@@ -172,6 +172,11 @@ l'App Store (France, Belgique, Suisse, Luxembourg, Canada). 28 jours après la p
 07/12. Les inconnus s'arrêtent tous au paywall. Proposition : premier défi offert avant de payer + contenu quotidien.
 → Détails : [26-bilan-un-mois.md](26-bilan-un-mois.md)
 
+## Freemium ✅ code prêt (16/12/2026)
+Réveil et pompes gratuits pour toujours ; Debout Pro = ligue complète, squats, marmotte de nuit. Paywall une fois après
+l'onboarding, toujours refermable, et cadenas sur les fonctions Pro. Mise à jour à distance (même empreinte que le build 5).
+→ Détails : [17-abonnements-revenuecat.md](17-abonnements-revenuecat.md), textes App Store : [23-app-store.md](23-app-store.md) §9
+
 ## Étape 15 — Compte Apple Developer + premier build EAS (à faire)
 
 ## Analyse des concurrents — faite ✅ (28/10/2026)

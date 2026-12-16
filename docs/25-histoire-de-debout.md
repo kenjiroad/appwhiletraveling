@@ -296,6 +296,18 @@ Leçon : une adresse mal copiée peut casser une fonctionnalité entière sans a
 
 ---
 
+## Chapitre 13 — Un mois plus tard : on passe au gratuit (16 décembre)
+
+Premier bilan, chiffres à l'appui : 11 inscrits, 3 vrais utilisateurs (dont Stachmou et ses 15 matins d'affilée), et
+0 abonné. Les inconnus finissent tous l'inscription… puis s'arrêtent net devant l'écran de paiement.
+
+> « Il faudrait peut-être qu'on enlève le fait que ce soit payant, mais qui va l'utiliser après ? »
+
+Décision : le **freemium**. Le réveil et les pompes deviennent gratuits pour toujours ; la ligue, les squats et la
+marmotte de nuit passent dans Debout Pro. Le tout part en mise à jour à distance, sans repasser par Apple.
+
+---
+
 ## Ce qui reste à faire
 
 - Tester la marmotte de nuit sur l'écran verrouillé.
@@ -338,7 +350,7 @@ Leçon : une adresse mal copiée peut casser une fonctionnalité entière sans a
 - « Pourquoi une marmotte ? »
 
 **Formats**
-- Série « Jour X de mon app » (les 12 chapitres ci-dessus = 12 épisodes).
+- Série « Jour X de mon app » (les 13 chapitres ci-dessus = 13 épisodes).
 - Avant / après du design (planche `0-evolution-du-design.png`).
 - Carrousel « 10 leçons pour lancer sa première app ».
 - Post LinkedIn : « De l'idée à l'App Store en 28 jours, avec une IA ».

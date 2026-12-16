@@ -14,6 +14,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Aurora } from "@/components/aurora";
 import { ChoiceRow } from "@/components/choice-row";
+import { ExerciseChoice } from "@/components/exercise-choice";
 import { Mascot } from "@/components/mascot";
 import { TimeStepper } from "@/components/time-stepper";
 import {
@@ -25,7 +26,6 @@ import {
   Serif,
 } from "@/components/ui";
 import { requestAlarmPermissionAsync, scheduleAlarms } from "@/lib/alarm";
-import { requiresSubscription } from "@/lib/purchases";
 import { EXERCISE_LABELS, REP_OPTIONS } from "@/lib/exercises";
 import { MASCOT_POSES } from "@/lib/mascot";
 import { DEFAULT_SETTINGS, saveSettings, type Settings } from "@/lib/storage";
@@ -46,14 +46,10 @@ export default function OnboardingScreen() {
     await requestCameraPermissionAsync();
     saveSettings(settings);
     syncNow();
-    if (!requiresSubscription) {
-      await scheduleAlarms(settings);
-      router.replace("/");
-      router.push("/paywall");
-    } else {
-      // Hard paywall: the alarms are planned by the home screen once the trial has started.
-      router.replace("/paywall");
-    }
+    await scheduleAlarms(settings);
+    // Freemium: the app is ready to use; Debout Pro is offered once, and "Plus tard" leads straight in.
+    router.replace("/");
+    router.push("/paywall");
   };
 
   const next = () =>
@@ -151,15 +147,11 @@ export default function OnboardingScreen() {
                     <Serif>Qu’est-ce qui te réveille ?</Serif>
                   </Animated.View>
                   <Animated.View entering={enter(1)} style={{ gap: 10 }}>
-                    <ChoiceRow
+                    <ExerciseChoice
                       value={settings.exercise}
                       onChange={(exercise) =>
                         setSettings({ ...settings, exercise })
                       }
-                      options={[
-                        { value: "pushup", label: "Pompes" },
-                        { value: "squat", label: "Squats" },
-                      ]}
                     />
                     <ChoiceRow
                       value={settings.reps}

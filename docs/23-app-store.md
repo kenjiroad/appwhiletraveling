@@ -188,3 +188,15 @@ Apple veut une adresse web publique pour la politique de confidentialité et le 
   pour Apple, au cas où le vérificateur ne fait pas de pompes.
 - Le projet Supabase, la clé RevenueCat et les abonnements créés dans App Store Connect.
 - Vérifier les conditions d'usage commercial des images Higgsfield (mascotte, logo).
+
+## 9. Textes après le passage au freemium (16/12/2026)
+
+**Texte promotionnel** (modifiable tout de suite, sans vérification d'Apple) :
+> Le réveil qui ne s'arrête que quand tu bouges. Réveil et pompes gratuits, pour toujours. Ligue, squats et marmotte de nuit avec Debout Pro.
+
+**Description**, à changer avec la prochaine version : remplacer le bloc « DEBOUT PRO » par :
+> DEBOUT PRO
+> Le réveil et les pompes sont gratuits, pour toujours. Debout Pro ajoute la ligue de la semaine, les squats et la marmotte de nuit sur l'écran verrouillé :
+> • Annuel : 29,99 € par an, avec 1 semaine d'essai gratuit
+> • Mensuel : 7,99 € par mois
+> (puis les mêmes lignes sur le paiement, le renouvellement et les liens qu'avant)

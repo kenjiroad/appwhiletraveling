@@ -11,10 +11,11 @@ const apiKey = process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY;
 export const isPurchasesConfigured = Platform.OS === 'ios' && Boolean(apiKey);
 
 /**
- * Hard paywall (decided 26/10/2026): once purchases are live, the app only works with a
- * subscription or during the free trial. In demo mode nothing is locked.
+ * Freemium (decided 16/12/2026, replaces the hard paywall of 26/10): the alarm and the push-ups stay free
+ * forever; Debout Pro unlocks the full league, squats and the night marmot. Nothing ever forces the
+ * paywall, so it can always be closed.
  */
-export const requiresSubscription = isPurchasesConfigured;
+export const requiresSubscription = false;
 
 export type Plan = {
   id: 'monthly' | 'yearly';
@@ -73,9 +74,10 @@ const subscribe = (listener: () => void) => {
     listeners.delete(listener);
   };
 };
-const proSnapshot = () => (!requiresSubscription ? true : known ? pro : null);
+// In demo mode (web preview, no RevenueCat key) everything is unlocked so every screen can be tried.
+const proSnapshot = () => (!isPurchasesConfigured ? true : known ? pro : null);
 
-/** True when the app is unlocked, false when the paywall must show, null while still checking. */
+/** True with Debout Pro, false without it, null while RevenueCat hasn't answered yet. */
 export function useProStatus(): boolean | null {
   return useSyncExternalStore(subscribe, proSnapshot, proSnapshot);
 }

@@ -29,18 +29,18 @@ import {
 } from "@/lib/purchases";
 import { colors, fonts, radius } from "@/lib/theme";
 
+// What Debout Pro adds. The alarm and the push-ups stay free (freemium, 16/12/2026).
 const BENEFITS = [
-  "Le réveil qui ne pardonne pas, tous les matins",
-  "Pompes et squats comptés par l’IA",
-  "Huit niveaux, de la Marmotte à la Légende",
-  "Ligues de la semaine contre tes potes",
+  "La ligue de la semaine contre tes potes",
+  "Les squats, en plus des pompes",
+  "Ta marmotte de nuit sur l’écran verrouillé",
 ];
 
 export default function PaywallScreen() {
   const [selected, setSelected] = useState<Plan["id"]>("yearly");
   const [plans, setPlans] = useState(PLANS);
   const [busy, setBusy] = useState(false);
-  // With the hard paywall there is no "later": the app opens once the trial has started.
+  // Freemium: the paywall can always be closed ("Plus tard" leads to the free app).
   const pro = useProStatus();
   const canClose = !requiresSubscription || pro === true;
 
@@ -128,6 +128,9 @@ export default function PaywallScreen() {
                 <Body style={{ flex: 1, color: colors.text }}>{text}</Body>
               </View>
             ))}
+            <Body style={styles.free}>
+              Le réveil et les pompes restent gratuits, pour toujours.
+            </Body>
           </Animated.View>
 
           <View style={{ flex: 1 }} />
@@ -202,6 +205,7 @@ const styles = StyleSheet.create({
   },
   benefits: { gap: 12, marginTop: 20 },
   benefit: { flexDirection: "row", alignItems: "center", gap: 12 },
+  free: { fontSize: 14, marginTop: 4 },
   bullet: {
     width: 8,
     height: 8,

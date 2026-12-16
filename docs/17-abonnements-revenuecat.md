@@ -47,7 +47,7 @@ Gratuit jusqu'à 2 500 $ de revenus par mois.
 Sur l'iPhone : Réglages → App Store → **Compte Sandbox** (un compte de test créé dans App Store Connect →
 Utilisateurs et accès → Sandbox). Les achats de test sont gratuits.
 
-## Décision : paywall obligatoire (option A, 26/10/2026)
+## Décision : paywall obligatoire (option A, 26/10/2026) — remplacée le 16/12 par le freemium (voir plus bas)
 
 Comme Erly : après l'onboarding, il faut lancer l'essai gratuit (1 semaine depuis le 04/11) (ou payer) pour utiliser l'app.
 Pas de bouton « Plus tard ». Si l'abonnement s'arrête, l'app renvoie au paywall et le réveil ne sonne plus.
@@ -100,3 +100,15 @@ Pour l'accès offert (vérifié dans le code le 19/11 : le pseudo est enregistr�
 
 - Le code Swift n'est pas concerné, mais le SDK RevenueCat n'a été testé que sur le web (achats factices) :
   à vérifier dans le build.
+
+## Décision : freemium (16/12/2026)
+
+Après un mois en ligne : 11 inscrits, 0 essai lancé par les inconnus (`26-bilan-un-mois.md`). Kenji choisit le freemium.
+- **Gratuit pour toujours** : le réveil, les pompes comptées par l'IA, la série, les jokers, l'évolution de la
+  marmotte, la story à partager, « Toujours debout ? », le rappel du coucher.
+- **Debout Pro** (mêmes abonnements, 1 semaine gratuite sur l'annuel) : la ligue complète (le podium reste visible
+  en aperçu), les squats, la marmotte de nuit sur l'écran verrouillé.
+- Le paywall s'affiche une fois après l'onboarding et se ferme toujours (« Plus tard »). Les fonctions Pro ont un
+  cadenas qui y mène : onglet Ligue, choix « Squats · Pro », bouton « Bonne nuit 🌙 · Pro ».
+- Code : `useProStatus()` (`purchases.ts`), `ExerciseChoice` (`components/exercise-choice.tsx`). JavaScript
+  seulement : envoyé par mise à jour à distance, même empreinte que le build 5.

@@ -47,6 +47,14 @@ Ta liste perso, dans l'ordre. Je la mets à jour à chaque étape.
 - [ ] Accès à vie pour Lucho et Tess : ils rouvrent l'app (Supabase réveillé) → leurs pseudos apparaissent dans
       `profiles` → RevenueCat → Customers → Grant `debout_pro` Lifetime
 
+## 🆓 Passage au freemium (16/12)
+
+- [ ] Nouveau ZIP depuis GitHub → `cd ~/Downloads/appwhiletraveling-claude-compassionate-goldberg-gfgu0j/app` → `npm install`
+- [ ] `npx eas-cli update --channel production --environment production --message "Freemium : réveil et pompes gratuits"`
+- [ ] App Store Connect → iOS 1.0 → **Texte promotionnel** : le nouveau texte de `23-app-store.md` §9
+- [ ] Écrire à Stachmou et à 2-3 personnes bloquées au paywall (Jean, Ethan, Youyou…) : « l'app est gratuite maintenant »
+- [ ] GitHub → Settings → Secrets → `SUPABASE_PUBLISHABLE_KEY` (le ping échoue tous les jours depuis le 20/11)
+
 ## Maintenant : l'app sur ton iPhone
 
 - [x] **Enregistrer l’iPhone (QR code n°1)** ✅ 28/10 : dans le dossier `app`, `npx eas-cli device:create` → **Website**

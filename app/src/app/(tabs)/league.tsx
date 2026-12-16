@@ -1,5 +1,5 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
@@ -7,10 +7,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Aurora } from '@/components/aurora';
 import { Mascot } from '@/components/mascot';
-import { Body, Eyebrow, GhostButton, Glass, Label, Serif } from '@/components/ui';
+import { Body, Eyebrow, GhostButton, Glass, Label, PrimaryButton, Serif } from '@/components/ui';
 import { fetchLeague, getLeague, IS_DEMO_LEAGUE, LEAGUE, type LeaguePlayer } from '@/lib/league';
 import { MASCOT_LEVELS } from '@/lib/mascot';
 import { getXp, rankFor } from '@/lib/progress';
+import { useProStatus } from '@/lib/purchases';
 import { getSettings } from '@/lib/storage';
 import { colors, fonts, gradients, radius } from '@/lib/theme';
 
@@ -28,6 +29,7 @@ function Avatar({ player, size = 40 }: { player: LeaguePlayer; size?: number }) 
 
 export default function LeagueScreen() {
   const [players, setPlayers] = useState(loadPlayers);
+  const locked = useProStatus() === false;
   useFocusEffect(
     useCallback(() => {
       let active = true;
@@ -76,6 +78,16 @@ export default function LeagueScreen() {
             })}
           </View>
 
+          {locked ? (
+            // Free: the podium stays visible as a teaser; the full ranking (and your place in it) is Debout Pro.
+            <Animated.View entering={FadeInDown.delay(400).duration(600)}>
+              <Glass style={styles.lock}>
+                <Eyebrow>Debout Pro</Eyebrow>
+                <Label style={styles.lockText}>Ta place, tout le classement de la semaine et tes potes : débloque la ligue.</Label>
+                <PrimaryButton label="Débloquer la ligue" onPress={() => router.push('/paywall')} />
+              </Glass>
+            </Animated.View>
+          ) : (
           <Animated.View entering={FadeInDown.delay(400).duration(600)}>
             <Glass style={{ padding: 8 }}>
               {players.map((p, i) => (
@@ -100,6 +112,7 @@ export default function LeagueScreen() {
               ))}
             </Glass>
           </Animated.View>
+          )}
 
           <GhostButton
             label="Défier un pote"
@@ -110,6 +123,7 @@ export default function LeagueScreen() {
           {IS_DEMO_LEAGUE ? (
             <Body style={styles.demo}>Aperçu avec des joueurs fictifs. La vraie ligue arrive avec les comptes.</Body>
           ) : (
+            !locked &&
             players.length < 2 && <Body style={styles.demo}>Personne d’autre cette semaine. Défie un pote pour remplir la ligue.</Body>
           )}
         </ScrollView>
@@ -154,4 +168,6 @@ const styles = StyleSheet.create({
   zoneLine: { flex: 1, height: 1, backgroundColor: colors.gold, opacity: 0.35 },
   zoneText: { color: colors.gold, fontFamily: fonts.semibold, fontSize: 11, letterSpacing: 1.5, textTransform: 'uppercase' },
   demo: { fontSize: 13, textAlign: 'center' },
+  lock: { gap: 14, alignItems: 'stretch' },
+  lockText: { fontSize: 17, lineHeight: 24 },
 });

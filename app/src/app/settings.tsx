@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Aurora } from '@/components/aurora';
 import { ChoiceRow } from '@/components/choice-row';
+import { ExerciseChoice } from '@/components/exercise-choice';
 import { TimeStepper } from '@/components/time-stepper';
 import { Body, Eyebrow, GhostButton, Glass, Label, PrimaryButton, Serif } from '@/components/ui';
 import { cancelAlarms, getAlarmStatus, requestAlarmPermissionAsync, scheduleAlarms, type AlarmStatus } from '@/lib/alarm';
@@ -96,14 +97,7 @@ export default function SettingsScreen() {
           </Glass>
 
           <Eyebrow>Le défi</Eyebrow>
-          <ChoiceRow
-            value={settings.exercise}
-            onChange={(exercise) => update({ exercise })}
-            options={[
-              { value: 'pushup', label: 'Pompes' },
-              { value: 'squat', label: 'Squats' },
-            ]}
-          />
+          <ExerciseChoice value={settings.exercise} onChange={(exercise) => update({ exercise })} />
           <ChoiceRow
             value={settings.reps}
             onChange={(reps) => update({ reps })}
