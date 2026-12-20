@@ -49,8 +49,8 @@ Ta liste perso, dans l'ordre. Je la mets à jour à chaque étape.
 
 ## 🆓 Passage au freemium (16/12)
 
-- [ ] Nouveau ZIP depuis GitHub → `cd ~/Downloads/appwhiletraveling-claude-compassionate-goldberg-gfgu0j/app` → `npm install`
-- [ ] `npx eas-cli update --channel production --environment production --message "Freemium : réveil et pompes gratuits"`
+- [x] Nouveau ZIP + `npm install` ✅ 20/12
+- [x] Mise à jour à distance « Freemium » publiée ✅ 20/12
 - [ ] App Store Connect → iOS 1.0 → **Texte promotionnel** : le nouveau texte de `23-app-store.md` §9
 - [ ] Écrire à Stachmou et à 2-3 personnes bloquées au paywall (Jean, Ethan, Youyou…) : « l'app est gratuite maintenant »
 - [ ] GitHub → Settings → Secrets → `SUPABASE_PUBLISHABLE_KEY` (le ping échoue tous les jours depuis le 20/11)

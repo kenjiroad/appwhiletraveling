@@ -174,7 +174,8 @@ l'App Store (France, Belgique, Suisse, Luxembourg, Canada). 28 jours après la p
 
 ## Freemium ✅ code prêt (16/12/2026)
 Réveil et pompes gratuits pour toujours ; Debout Pro = ligue complète, squats, marmotte de nuit. Paywall une fois après
-l'onboarding, toujours refermable, et cadenas sur les fonctions Pro. Mise à jour à distance (même empreinte que le build 5).
+l'onboarding, toujours refermable, et cadenas sur les fonctions Pro. Mise à jour à distance (même empreinte que le build 5),
+publiée par Kenji le 20/12.
 → Détails : [17-abonnements-revenuecat.md](17-abonnements-revenuecat.md), textes App Store : [23-app-store.md](23-app-store.md) §9
 
 ## Étape 15 — Compte Apple Developer + premier build EAS (à faire)
