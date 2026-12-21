@@ -58,8 +58,8 @@ Ta liste perso, dans l'ordre. Je la mets à jour à chaque étape.
 
 ## 📱 Build 6 (version 1.1.0) — voir [30-build-6-onboarding-paywall.md](30-build-6-onboarding-paywall.md)
 
-- [ ] Récupérer la branche `claude/peaceful-heisenberg-gkyxea` (ou me demander de la fusionner), puis lancer le build
-      (Terminal, dans le dossier `app/`) : `npx eas-cli build --profile production --platform ios --auto-submit`
+- [x] Build 6 (version 1.1.0, numéro 8) construit par Claude et envoyé à TestFlight ✅ 21/12
+- [x] Le jeton Expo est rangé dans l'environnement Claude (api.expo.dev) : Claude peut lancer les builds lui-même
 - [ ] TestFlight : **désinstaller Debout d'abord** (sinon tu es « ancien » et tu ne vois pas le nouvel onboarding),
       puis tout parcourir : l'essai des 5 pompes, la sonnerie, « Je m'engage », le paywall avec les vrais prix
 - [ ] Écouter les 8 sonneries (Réglages de l'app) et me dire si un son est à refaire

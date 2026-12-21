@@ -195,7 +195,7 @@ Plan de 14 publications (22–28/12) sur 2 comptes, 3 carrousels prêts dans la 
 Feu vert de Kenji. 18 écrans (texte mot par mot, miroir calculé, **5 pompes en vrai avant de payer**, note après la
 victoire, sonnerie, « Je m'engage » à maintenir), puis paywall **non refermable** pour les nouveaux (frise de la semaine
 gratuite + rappel réel à J-2). Les anciens gardent le gratuit. Prix inchangés (29,99 €/an + 7 jours, 7,99 €/mois).
-Version 1.1.0. Reste : le build EAS et TestFlight.
+Version 1.1.0. Build EAS n° 8 réussi et envoyé à TestFlight le 21/12 (le n° 7 avait échoué : import ActivityKit manquant). Reste : tester dans TestFlight.
 → Détails : [30-build-6-onboarding-paywall.md](30-build-6-onboarding-paywall.md)
 
 ## Étape 15 — Compte Apple Developer + premier build EAS (à faire)
