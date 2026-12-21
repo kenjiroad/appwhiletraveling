@@ -57,3 +57,24 @@ Notre différence à garder : **l'IA qui compte vraiment les pompes**, plus la m
 - [RTBF – « On a trouvé une app qui vous fait littéralement sortir du lit »](https://www.rtbf.be/article/on-a-trouve-une-app-qui-vous-fait-litteralement-sortir-du-lit-chaque-matin-11741748)
 - [Social Growth Engineers – Alarmy, 364M de vues](https://www.socialgrowthengineers.com/inside-the-364m-views-of-a-500k-mrr-alarm-app)
 - [Social Growth Engineers – PushClock, 40K MRR](https://www.socialgrowthengineers.com/how-pushclock-hit-40k-mrr-with-347m-views-and-one-standout-creator)
+
+## Les comptes et le format qui marche (complément du 21/12)
+
+- **BedOut** : le créateur poste sur Instagram, **@simon.seleve** (78 vidéos de son quotidien avec l'app, style
+  naturel, d'après la RTBF). Site : bedout.app. 8 missions (pompes, squats, danse, calcul, QR code, chasse à
+  l'objet, photo du ciel, secouer), avec XP, niveaux, badges et séries (d'après un comparatif publié par ByeBed,
+  un concurrent).
+- **PushClock** (le réveil à pompes à ≈ 40 000 $/mois) : le compte officiel TikTok **@pushclock.app** n'a que
+  ≈ 2 400 abonnés. Les vues viennent d'**autres comptes** : comptes thématiques (ex. @europeankid.clock,
+  @push.clockk), créateurs (ex. @ayejeremiah), et un ambassadeur à plus de 244 millions de vues (nom non trouvé).
+  Une agence cite un reel à 64 millions de vues : un créateur qui fait 15 squats ridicules pour couper le réveil.
+- **Le format** que les outils d'analyse voient le plus dans la catégorie : le « silent UGC », une vidéo d'environ
+  12 secondes, sans voix, avec du texte à l'écran, et l'écran de l'alarme au milieu. Exemple relevé : 1,8 million de
+  vues pour une app de réveil fitness (outil Handler, chiffres de l'outil).
+- **Le paywall de BedOut** : aucune capture ni description trouvée en ligne. Connu : abonnements semaine, mois et
+  an, essai de 3 jours sur l'annuel. À voir en installant l'app.
+
+Sources du complément : [RTBF](https://www.rtbf.be/article/on-a-trouve-une-app-qui-vous-fait-litteralement-sortir-du-lit-chaque-matin-11741748) ·
+[ByeBed vs BedOut](https://byebed.com/blog/byebed-vs-bedout/) · [TikTok @pushclock.app](https://www.tiktok.com/@pushclock.app) ·
+[Social Growth Engineers – PushClock](https://www.socialgrowthengineers.com/how-pushclock-hit-40k-mrr-with-347m-views-and-one-standout-creator) ·
+[Handler – silent UGC](https://gethandler.ai/outliers/fitness-alarm-apps-tiktok-silent-ugc/)
