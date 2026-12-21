@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Aurora } from '@/components/aurora';
 import { ChoiceRow } from '@/components/choice-row';
 import { ExerciseChoice } from '@/components/exercise-choice';
+import { SoundPicker } from '@/components/sound-picker';
 import { TimeStepper } from '@/components/time-stepper';
 import { Body, Eyebrow, GhostButton, Glass, Label, PrimaryButton, Serif } from '@/components/ui';
 import { cancelAlarms, getAlarmStatus, requestAlarmPermissionAsync, scheduleAlarms, type AlarmStatus } from '@/lib/alarm';
@@ -13,6 +14,7 @@ import { PRIVACY_URL, SUPPORT_URL, TERMS_URL } from '@/lib/links';
 import { endGoodnight } from '@/lib/sleep';
 import { deleteAccount } from '@/lib/supabase';
 import { REP_OPTIONS } from '@/lib/exercises';
+import { soundFor } from '@/lib/sounds';
 import { bedtimeFor } from '@/lib/alarm';
 import { clearLocalData, DEFAULT_SETTINGS, getSettings, saveSettings, SLEEP_GOAL_OPTIONS, type Settings } from '@/lib/storage';
 import { colors, fonts } from '@/lib/theme';
@@ -21,6 +23,7 @@ export default function SettingsScreen() {
   const [settings, setSettings] = useState<Settings>(() => getSettings() ?? DEFAULT_SETTINGS);
   const [status, setStatus] = useState<AlarmStatus | null>(null);
   const [testPlanned, setTestPlanned] = useState(false);
+  const [soundsOpen, setSoundsOpen] = useState(false);
   const scheduleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const refreshStatus = (next: Settings) => getAlarmStatus(next).then(setStatus);
@@ -103,6 +106,15 @@ export default function SettingsScreen() {
             onChange={(reps) => update({ reps })}
             options={REP_OPTIONS.map((n) => ({ value: n, label: String(n) }))}
           />
+
+          <Eyebrow>La sonnerie</Eyebrow>
+          <Pressable onPress={() => setSoundsOpen(!soundsOpen)} accessibilityRole="button">
+            <Glass style={styles.row}>
+              <Label>{soundFor(settings.sound).label}</Label>
+              <Text style={styles.chevron}>{soundsOpen ? 'Fermer' : 'Changer'}</Text>
+            </Glass>
+          </Pressable>
+          {soundsOpen && <SoundPicker value={settings.sound} onChange={(sound) => update({ sound })} />}
 
           <Eyebrow>Le soir et après le réveil</Eyebrow>
           <Glass style={{ gap: 16 }}>
@@ -200,6 +212,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.night },
   content: { padding: 22, gap: 16 },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  chevron: { color: colors.gold, fontFamily: fonts.medium, fontSize: 15 },
   footer: { flexDirection: 'row', justifyContent: 'center', gap: 20, marginTop: 8 },
   footerLink: { color: colors.textMuted, fontFamily: fonts.medium, fontSize: 14, textDecorationLine: 'underline' },
   delete: { color: colors.rose, fontFamily: fonts.medium, fontSize: 14, paddingVertical: 8 },

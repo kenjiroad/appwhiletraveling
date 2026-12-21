@@ -2,7 +2,8 @@ import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
 import { EXERCISE_LABELS } from '@/lib/exercises';
-import { DEFAULT_SETTINGS, dayKey, getWakeCheck, isTodayHandled, type Settings } from '@/lib/storage';
+import { soundFor } from '@/lib/sounds';
+import { DEFAULT_SETTINGS, dayKey, getTrialEnd, getWakeCheck, isTodayHandled, type Settings } from '@/lib/storage';
 
 import {
   cancelAlarmKitBetween,
@@ -12,6 +13,7 @@ import {
   isAlarmKitAuthorized,
   requestAlarmKitAuthorizationAsync,
   scheduleAlarmKitAsync,
+  setAlarmKitSound,
 } from '../../modules/debout-alarm';
 
 // On iOS 26+ the alarm rings through AlarmKit, like the Clock app (full screen, even in
@@ -89,7 +91,7 @@ export async function getAlarmStatus(settings: Settings | null): Promise<AlarmSt
       : { mode: 'off', planned: 0, problem: 'Réveil iOS autorisé, mais aucune sonnerie programmée. Touche « Tester ».' };
   }
   const planned = (await Notifications.getAllScheduledNotificationsAsync()).filter(
-    (n) => n.identifier !== 'bedtime' && n.identifier !== 'tomorrow-check'
+    (n) => !['bedtime', 'tomorrow-check', 'trial-reminder'].includes(n.identifier)
   ).length;
   const mode = planned > 0 ? 'notifications' : 'off';
   if (lastProblem) return { mode, planned, problem: lastProblem };
@@ -141,8 +143,11 @@ export async function scheduleAlarms(settings: Settings, requestedTest?: Date) {
   await Notifications.cancelAllScheduledNotificationsAsync();
   cancelAllAlarmKit();
   await scheduleBedtimeReminder(settings);
+  await scheduleTrialReminder();
 
   const label = EXERCISE_LABELS[settings.exercise];
+  const sound = soundFor(settings.sound).file;
+  setAlarmKitSound(sound);
 
   if (isAlarmKitAuthorized()) {
     const planned = rings(settings, ALARMKIT_DAYS_AHEAD, ALARMKIT_RINGS_PER_DAY, ALARMKIT_MINUTES_BETWEEN_RINGS, testDate);
@@ -163,13 +168,34 @@ export async function scheduleAlarms(settings: Settings, requestedTest?: Date) {
       content: {
         title: first || ring.date === testDate ? '⏰ Debout !' : ring.title.startsWith('Toujours') ? ring.title : 'Toujours au lit ? 👀',
         body: `${settings.reps} ${label.plural} pour arrêter le réveil.`,
-        sound: true,
+        sound: sound ?? true,
         interruptionLevel: 'timeSensitive',
         data: { url: '/challenge' },
       },
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: ring.date },
     });
   }
+}
+
+/** The free-trial reminder comes this long before the first payment, as the paywall promises. */
+const TRIAL_REMINDER_DAYS_BEFORE_END = 2;
+
+/** "Ta semaine gratuite se termine dans 2 jours": promised on the paywall, so it must really come. */
+async function scheduleTrialReminder() {
+  const end = getTrialEnd();
+  if (!end) return;
+  const at = new Date(end.getTime() - TRIAL_REMINDER_DAYS_BEFORE_END * 86_400_000);
+  at.setHours(Math.min(Math.max(at.getHours(), 10), 20));
+  if (at <= new Date()) return;
+  const day = end.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  await Notifications.scheduleNotificationAsync({
+    identifier: 'trial-reminder',
+    content: {
+      title: 'Ton essai gratuit se termine bientôt',
+      body: `Debout Pro commence ${day}. Pour l’arrêter : Réglages de l’iPhone → ton nom → Abonnements. Le réveil et les pompes restent gratuits.`,
+    },
+    trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: at },
+  });
 }
 
 /** How long before bedtime the "your alarm for tomorrow" check arrives. */

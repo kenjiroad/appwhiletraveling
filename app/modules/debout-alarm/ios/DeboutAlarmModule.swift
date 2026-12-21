@@ -1,3 +1,4 @@
+import AVFoundation
 import ExpoModulesCore
 import Foundation
 
@@ -10,6 +11,9 @@ import SwiftUI
 /// AlarmKit (iOS 26+) rings like the Clock app: full screen, even in silent mode or with a Focus on.
 /// On older iOS versions every function is a no-op and JS falls back to notifications.
 public final class DeboutAlarmModule: Module {
+  /// Plays a ringtone in the picker (onboarding and settings).
+  private var previewPlayer: AVAudioPlayer?
+
   public func definition() -> ModuleDefinition {
     Name("DeboutAlarm")
 
@@ -84,6 +88,32 @@ public final class DeboutAlarmModule: Module {
       SleepActivityController.endAll()
     }
 
+    /// The ringtone: a sound file bundled with the app ("debout-aube.caf"), or "" for the iPhone's default.
+    /// Read by every alarm planned afterwards.
+    Function("setAlarmSound") { (name: String) in
+      UserDefaults.standard.set(name, forKey: "debout.sound")
+    }
+
+    /// Plays a bundled ringtone so it can be heard before choosing it, even in silent mode.
+    Function("previewSound") { [weak self] (name: String) in
+      self?.previewPlayer?.stop()
+      self?.previewPlayer = nil
+      guard !name.isEmpty, let url = Bundle.main.url(forResource: name, withExtension: nil) else { return }
+      let session = AVAudioSession.sharedInstance()
+      try? session.setCategory(.playback, mode: .default, options: [.duckOthers])
+      try? session.setActive(true)
+      let player = try? AVAudioPlayer(contentsOf: url)
+      player?.play()
+      self?.previewPlayer = player
+    }
+
+    Function("stopSoundPreview") { [weak self] in
+      guard self?.previewPlayer != nil else { return }
+      self?.previewPlayer?.stop()
+      self?.previewPlayer = nil
+      try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+    }
+
     /// Cancels the planned alarms between two timestamps, e.g. the rest of today once the challenge is done.
     Function("cancelBetween") { (start: Double, end: Double) in
       #if canImport(AlarmKit)
@@ -122,6 +152,13 @@ enum DeboutAlarmScheduler {
 
   // Dawn orange from the app theme (#FF7A45).
   private static let tint = Color(red: 1, green: 0.478, blue: 0.271)
+
+  /// The ringtone chosen in the app, if its file is in this build; otherwise nil (the iPhone's default sound).
+  private static var soundName: String? {
+    guard let name = UserDefaults.standard.string(forKey: "debout.sound"), !name.isEmpty,
+          Bundle.main.url(forResource: name, withExtension: nil) != nil else { return nil }
+    return name
+  }
 
   /// Alarms AlarmKit really has planned (not just the ones we asked for).
   static var scheduledCount: Int {
@@ -174,12 +211,23 @@ enum DeboutAlarmScheduler {
       metadata: DeboutAlarmMetadata(),
       tintColor: tint
     )
-    let configuration = AlarmManager.AlarmConfiguration<DeboutAlarmMetadata>(
-      schedule: .fixed(date),
-      attributes: attributes,
-      secondaryIntent: withChallengeButton ? OpenChallengeIntent(alarmID: id.uuidString) : nil,
-      sound: .default
-    )
+    let secondaryIntent = withChallengeButton ? OpenChallengeIntent(alarmID: id.uuidString) : nil
+    let configuration: AlarmManager.AlarmConfiguration<DeboutAlarmMetadata>
+    if let name = soundName {
+      configuration = AlarmManager.AlarmConfiguration(
+        schedule: .fixed(date),
+        attributes: attributes,
+        secondaryIntent: secondaryIntent,
+        sound: .named(name)
+      )
+    } else {
+      configuration = AlarmManager.AlarmConfiguration(
+        schedule: .fixed(date),
+        attributes: attributes,
+        secondaryIntent: secondaryIntent,
+        sound: .default
+      )
+    }
     _ = try await AlarmManager.shared.schedule(id: id, configuration: configuration)
   }
 

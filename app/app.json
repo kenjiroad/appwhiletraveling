@@ -2,7 +2,7 @@
   "expo": {
     "name": "Debout",
     "slug": "debout",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "debout",
@@ -46,7 +46,21 @@
         }
       ],
       "expo-secure-store",
-      "expo-notifications",
+      [
+        "expo-notifications",
+        {
+          "sounds": [
+            "./assets/sounds/debout-aube.caf",
+            "./assets/sounds/debout-marimba.caf",
+            "./assets/sounds/debout-carillon.caf",
+            "./assets/sounds/debout-bip.caf",
+            "./assets/sounds/debout-retro.caf",
+            "./assets/sounds/debout-fanfare.caf",
+            "./assets/sounds/debout-tambours.caf",
+            "./assets/sounds/debout-sirene.caf"
+          ]
+        }
+      ],
       "@bacons/apple-targets"
     ],
     "experiments": {
@@ -58,7 +72,8 @@
       "policy": "fingerprint"
     },
     "updates": {
-      "url": "https://u.expo.dev/e3e7b9e6-2d83-40c0-80b4-55348f25b4f4"
+      "url": "https://u.expo.dev/e3e7b9e6-2d83-40c0-80b4-55348f25b4f4",
+      "fallbackToCacheTimeout": 3000
     },
     "extra": {
       "eas": {

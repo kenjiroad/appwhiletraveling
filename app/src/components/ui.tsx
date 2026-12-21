@@ -72,12 +72,15 @@ export function PrimaryButton({
   breathing = false,
   style,
   tone = 'night',
+  disabled = false,
 }: {
   label: string;
   onPress: () => void;
   breathing?: boolean;
   style?: StyleProp<ViewStyle>;
   tone?: Tone;
+  /** Dimmed and inert, e.g. until a question is answered. */
+  disabled?: boolean;
 }) {
   const press = usePressScale();
   const glow = useSharedValue(0);
@@ -110,8 +113,10 @@ export function PrimaryButton({
       onPress={onPress}
       onPressIn={press.onPressIn}
       onPressOut={press.onPressOut}
+      disabled={disabled}
       accessibilityRole="button"
-      style={[press.style, style]}>
+      accessibilityState={{ disabled }}
+      style={[press.style, style, disabled && { opacity: 0.35 }]}>
       <Animated.View style={[styles.primaryShadow, glowStyle]}>
         <LinearGradient colors={gradients.sun} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.primary}>
           <Text style={styles.primaryText}>{label}</Text>

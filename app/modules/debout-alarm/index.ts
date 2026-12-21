@@ -13,6 +13,10 @@ type DeboutAlarmModule = {
   startSleepActivity(alarmTimestamp: number, challenge: string, withPush: boolean): boolean;
   refreshSleepActivity?(): void;
   endSleepActivity(): void;
+  // Added in build 6 (version 1.1): missing from older builds, hence optional.
+  setAlarmSound?(name: string): void;
+  previewSound?(name: string): void;
+  stopSoundPreview?(): void;
   addListener?(event: 'onSleepActivityToken', listener: (event: { token: string }) => void): EventSubscription;
 };
 
@@ -76,4 +80,20 @@ export function addSleepActivityTokenListener(listener: (token: string) => void)
 
 export function endSleepActivity() {
   nativeModule?.endSleepActivity?.();
+}
+
+/** The ringtone file for every alarm planned from now on ("" = the iPhone's default sound). */
+export function setAlarmKitSound(file: string | null) {
+  nativeModule?.setAlarmSound?.(file ?? '');
+}
+
+/** Ringtones can be heard before choosing them (build 6 and later). */
+export const isSoundPreviewSupported = nativeModule?.previewSound != null;
+
+export function previewSound(file: string) {
+  nativeModule?.previewSound?.(file);
+}
+
+export function stopSoundPreview() {
+  nativeModule?.stopSoundPreview?.();
 }

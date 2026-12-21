@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
 import Purchases, { PURCHASES_ERROR_CODE, type CustomerInfo, type PurchasesPackage } from 'react-native-purchases';
 
+import { setTrialEnd } from '@/lib/storage';
 import { ensureUserId } from '@/lib/supabase';
 
 // Subscriptions go through RevenueCat, which talks to the App Store for us. Without
@@ -58,6 +59,19 @@ const listeners = new Set<() => void>();
 // entitlement counts, so renaming it there can never lock out someone who paid.
 const hasPro = (info: CustomerInfo) => Object.keys(info.entitlements.active).length > 0;
 
+/** Remembers when a running free trial turns paid, for the reminder the paywall promises (lib/alarm.ts). */
+function noteTrial(info: CustomerInfo) {
+  const trial = Object.values(info.entitlements.active).find(
+    (e) => e.periodType === 'TRIAL' && e.willRenew && e.expirationDate
+  );
+  setTrialEnd(trial?.expirationDate ? new Date(trial.expirationDate) : null);
+}
+
+function update(info: CustomerInfo) {
+  noteTrial(info);
+  setPro(hasPro(info));
+}
+
 function setPro(value: boolean) {
   pro = value;
   known = true;
@@ -88,10 +102,10 @@ export async function initPurchases() {
   configured = true;
   try {
     Purchases.configure({ apiKey: apiKey! });
-    Purchases.addCustomerInfoUpdateListener((info) => setPro(hasPro(info)));
+    Purchases.addCustomerInfoUpdateListener(update);
     const userId = await ensureUserId();
     const info = userId ? (await Purchases.logIn(userId)).customerInfo : await Purchases.getCustomerInfo();
-    setPro(hasPro(info));
+    update(info);
   } catch {
     // Offline or store unavailable: show the paywall, where buying or restoring retries.
     setPro(false);
@@ -138,7 +152,7 @@ export async function purchase(planId: Plan['id']): Promise<boolean> {
   if (!aPackage) throw new Error('Cette offre n’est pas disponible pour le moment.');
   try {
     const { customerInfo } = await Purchases.purchasePackage(aPackage);
-    setPro(hasPro(customerInfo));
+    update(customerInfo);
     return pro;
   } catch (error) {
     if ((error as { code?: string }).code === PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR) return false;
@@ -148,6 +162,6 @@ export async function purchase(planId: Plan['id']): Promise<boolean> {
 
 export async function restore(): Promise<boolean> {
   if (!isPurchasesConfigured) return pro;
-  setPro(hasPro(await Purchases.restorePurchases()));
+  update(await Purchases.restorePurchases());
   return pro;
 }

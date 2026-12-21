@@ -16,6 +16,8 @@ export type Settings = {
   bedtimeReminder?: boolean;
   /** Sleep you aim for, in minutes: bedtime = alarm time minus this. */
   sleepGoalMinutes?: number;
+  /** Ringtone id (see lib/sounds.ts); none = the iPhone's default alarm sound. */
+  sound?: string;
 };
 
 // SecureStore has no web implementation; the browser preview keeps data in localStorage.
@@ -33,6 +35,7 @@ const HISTORY_KEY = 'history';
 const PENDING_SYNC_KEY = 'pending-sync';
 const JOKERS_KEY = 'jokers';
 const WAKE_CHECK_KEY = 'wake-check';
+const TRIAL_END_KEY = 'trial-end';
 
 export type DayRecord = { reps: number; done: boolean };
 
@@ -61,7 +64,7 @@ function readJson<T>(key: string, fallback: T): T {
 
 /** Forgets everything stored on this phone (used by "Supprimer mon compte"). */
 export function clearLocalData() {
-  for (const key of [SETTINGS_KEY, HISTORY_KEY, PENDING_SYNC_KEY, JOKERS_KEY, WAKE_CHECK_KEY]) store.removeItem(key);
+  for (const key of [SETTINGS_KEY, HISTORY_KEY, PENDING_SYNC_KEY, JOKERS_KEY, WAKE_CHECK_KEY, TRIAL_END_KEY]) store.removeItem(key);
 }
 
 export function getSettings(): Settings | null {
@@ -241,6 +244,18 @@ export function getWakeCheck(): Date | null {
 
 export function setWakeCheck(at: Date | null) {
   store.setItem(WAKE_CHECK_KEY, JSON.stringify(at ? at.getTime() : null));
+}
+
+// --- Free trial ---------------------------------------------------------------------------
+
+/** When the free trial turns into a paid subscription, while it is set to renew (from RevenueCat). */
+export function getTrialEnd(): Date | null {
+  const at = readJson<number | null>(TRIAL_END_KEY, null);
+  return at && at > Date.now() ? new Date(at) : null;
+}
+
+export function setTrialEnd(at: Date | null) {
+  store.setItem(TRIAL_END_KEY, JSON.stringify(at ? at.getTime() : null));
 }
 
 export function getBestStreak() {
