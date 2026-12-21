@@ -200,3 +200,21 @@ Apple veut une adresse web publique pour la politique de confidentialité et le 
 > • Annuel : 29,99 € par an, avec 1 semaine d'essai gratuit
 > • Mensuel : 7,99 € par mois
 > (puis les mêmes lignes sur le paiement, le renouvellement et les liens qu'avant)
+
+## 10. Textes pour la version 1.1 (build 6, paywall obligatoire, 21/12/2026)
+
+**Quoi de neuf dans cette version** :
+> Un tout nouveau départ : fais tes premières pompes avec la caméra avant même de commencer, choisis ta sonnerie parmi 8 sons, et engage-toi pour tes matins. Ton réveil, ta mission, ta marmotte.
+
+**Texte promotionnel** :
+> Le réveil qui ne s'arrête que quand tu bouges. Essaie tes pompes dès l'installation, puis 1 semaine gratuite.
+
+**Description**, remplacer le bloc « DEBOUT PRO » par :
+> DEBOUT PRO
+> Debout s'utilise avec un abonnement, après 1 semaine d'essai gratuit sur l'offre annuelle. On te prévient 2 jours avant la fin de l'essai.
+> • Annuel : 29,99 € par an, avec 1 semaine d'essai gratuit
+> • Mensuel : 7,99 € par mois
+> (puis les mêmes lignes sur le paiement, le renouvellement et les liens qu'avant)
+
+**Note pour la vérification d'Apple** (App Review → Notes) :
+> L'onboarding propose un essai de 5 pompes avec la caméra (bouton « Passer » disponible). Le paywall apparaît ensuite ; utilisez le compte Sandbox pour lancer l'essai gratuit. Les utilisateurs de la version 1.0 gardent l'accès gratuit au réveil et aux pompes.

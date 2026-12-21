@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Aurora } from '@/components/aurora';
 import { ChoiceRow } from '@/components/choice-row';
 import { ExerciseChoice } from '@/components/exercise-choice';
+import { SoundPicker } from '@/components/sound-picker';
 import { TimeStepper } from '@/components/time-stepper';
 import { Body, Eyebrow, GhostButton, Glass, Label, PrimaryButton, Serif } from '@/components/ui';
 import { cancelAlarms, getAlarmStatus, requestAlarmPermissionAsync, scheduleAlarms, type AlarmStatus } from '@/lib/alarm';
@@ -15,6 +16,7 @@ import { deleteAccount } from '@/lib/supabase';
 import { REP_OPTIONS } from '@/lib/exercises';
 import { bedtimeFor } from '@/lib/alarm';
 import { clearLocalData, DEFAULT_SETTINGS, getSettings, saveSettings, SLEEP_GOAL_OPTIONS, type Settings } from '@/lib/storage';
+import { DEFAULT_SOUND } from '@/lib/sounds';
 import { colors, fonts } from '@/lib/theme';
 
 export default function SettingsScreen() {
@@ -103,6 +105,9 @@ export default function SettingsScreen() {
             onChange={(reps) => update({ reps })}
             options={REP_OPTIONS.map((n) => ({ value: n, label: String(n) }))}
           />
+
+          <Eyebrow>La sonnerie</Eyebrow>
+          <SoundPicker value={settings.sound ?? DEFAULT_SOUND} onChange={(sound) => update({ sound })} />
 
           <Eyebrow>Le soir et après le réveil</Eyebrow>
           <Glass style={{ gap: 16 }}>

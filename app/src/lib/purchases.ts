@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
 import Purchases, { PURCHASES_ERROR_CODE, type CustomerInfo, type PurchasesPackage } from 'react-native-purchases';
 
+import { getAccess, setTrialEnd } from '@/lib/storage';
 import { ensureUserId } from '@/lib/supabase';
 
 // Subscriptions go through RevenueCat, which talks to the App Store for us. Without
@@ -11,11 +12,14 @@ const apiKey = process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY;
 export const isPurchasesConfigured = Platform.OS === 'ios' && Boolean(apiKey);
 
 /**
- * Freemium (decided 16/12/2026, replaces the hard paywall of 26/10): the alarm and the push-ups stay free
- * forever; Debout Pro unlocks the full league, squats and the night marmot. Nothing ever forces the
- * paywall, so it can always be closed.
+ * Build 6 (decided 21/12/2026): back to a paywall you can't skip, after a new onboarding. New users start
+ * the free week (or pay) to use the app. People who installed Debout before build 6 keep the freemium of
+ * 16/12: the alarm and the push-ups stay free, Debout Pro unlocks the league, squats and the night marmot.
+ * In demo mode (no RevenueCat key, web preview) nothing is ever locked.
  */
-export const requiresSubscription = false;
+export function mustSubscribe() {
+  return isPurchasesConfigured && getAccess() === 'subscription';
+}
 
 export type Plan = {
   id: 'monthly' | 'yearly';
@@ -32,11 +36,14 @@ export const PLANS: Plan[] = [
     id: 'yearly',
     title: 'Annuel',
     price: '29,99 €/an',
-    detail: '1 semaine gratuite · soit 2,50 €/mois',
+    detail: '1 semaine gratuite · soit 0,58 €/semaine',
     cta: 'Essayer 1 semaine gratuite',
   },
   { id: 'monthly', title: 'Mensuel', price: '7,99 €/mois', detail: 'Sans engagement', cta: 'Continuer' },
 ];
+
+/** Length of the free week, for the paywall's timeline (day 5: reminder, day 7: first payment). */
+export const TRIAL_DAYS = 7;
 
 /** "1 semaine", "3 jours"… from the App Store's free trial (introductory offer). */
 function trialLength(units: number, unit: string) {
@@ -57,6 +64,17 @@ const listeners = new Set<() => void>();
 // Both plans unlock the project's only entitlement (`debout_pro` in the RevenueCat dashboard). Any active
 // entitlement counts, so renaming it there can never lock out someone who paid.
 const hasPro = (info: CustomerInfo) => Object.keys(info.entitlements.active).length > 0;
+
+/** Remembers when the free week ends (if it will turn into a subscription), for the reminder 2 days before. */
+function rememberTrial(info: CustomerInfo) {
+  const trial = Object.values(info.entitlements.active).find((e) => e.periodType === 'TRIAL' && e.willRenew);
+  setTrialEnd(trial?.expirationDate ? new Date(trial.expirationDate) : null);
+}
+
+function update(info: CustomerInfo) {
+  rememberTrial(info);
+  setPro(hasPro(info));
+}
 
 function setPro(value: boolean) {
   pro = value;
@@ -82,16 +100,24 @@ export function useProStatus(): boolean | null {
   return useSyncExternalStore(subscribe, proSnapshot, proSnapshot);
 }
 
+/**
+ * True when a Pro feature (full league, squats, night marmot) must show its lock: only for early users
+ * without Pro. New users either have the free week / a subscription, or are on the paywall.
+ */
+export function useProLocked() {
+  return useProStatus() === false && getAccess() === 'early-free';
+}
+
 /** Called once at launch. Links purchases to the Supabase account when there is one. */
 export async function initPurchases() {
   if (!isPurchasesConfigured || configured) return;
   configured = true;
   try {
     Purchases.configure({ apiKey: apiKey! });
-    Purchases.addCustomerInfoUpdateListener((info) => setPro(hasPro(info)));
+    Purchases.addCustomerInfoUpdateListener(update);
     const userId = await ensureUserId();
     const info = userId ? (await Purchases.logIn(userId)).customerInfo : await Purchases.getCustomerInfo();
-    setPro(hasPro(info));
+    update(info);
   } catch {
     // Offline or store unavailable: show the paywall, where buying or restoring retries.
     setPro(false);
@@ -112,14 +138,15 @@ export async function loadPlans(): Promise<Plan[]> {
       const product = packages[plan.id]?.product;
       if (!product) return plan;
       if (plan.id === 'monthly') return { ...plan, price: `${product.priceString}/mois` };
+      // "soit 0,58 €/semaine": the yearly price told per week looks as small as it really is.
+      const perWeek = product.pricePerWeekString ? `soit ${product.pricePerWeekString}/semaine` : null;
       const intro = product.introPrice;
       const trial = intro?.price === 0 ? trialLength(intro.periodNumberOfUnits, intro.periodUnit) : null;
       const free = trial ? `${trial} ${trial.includes('semaine') ? 'gratuite' : 'gratuits'}` : null;
-      const perMonth = product.pricePerMonthString ? `soit ${product.pricePerMonthString}/mois` : null;
       return {
         ...plan,
         price: `${product.priceString}/an`,
-        detail: [free, perMonth].filter(Boolean).join(' · ') || plan.detail,
+        detail: [free, perWeek].filter(Boolean).join(' · ') || plan.detail,
         cta: free ? `Essayer ${free}` : 'Continuer',
       };
     });
@@ -138,7 +165,7 @@ export async function purchase(planId: Plan['id']): Promise<boolean> {
   if (!aPackage) throw new Error('Cette offre n’est pas disponible pour le moment.');
   try {
     const { customerInfo } = await Purchases.purchasePackage(aPackage);
-    setPro(hasPro(customerInfo));
+    update(customerInfo);
     return pro;
   } catch (error) {
     if ((error as { code?: string }).code === PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR) return false;
@@ -148,6 +175,6 @@ export async function purchase(planId: Plan['id']): Promise<boolean> {
 
 export async function restore(): Promise<boolean> {
   if (!isPurchasesConfigured) return pro;
-  setPro(hasPro(await Purchases.restorePurchases()));
+  update(await Purchases.restorePurchases());
   return pro;
 }

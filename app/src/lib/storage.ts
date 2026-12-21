@@ -1,6 +1,7 @@
 import * as SecureStore from 'expo-secure-store';
 import { Platform } from 'react-native';
 
+import type { SoundId } from '@/lib/sounds';
 import type { Exercise } from '../../modules/rep-counter';
 
 export type Settings = {
@@ -16,6 +17,8 @@ export type Settings = {
   bedtimeReminder?: boolean;
   /** Sleep you aim for, in minutes: bedtime = alarm time minus this. */
   sleepGoalMinutes?: number;
+  /** Alarm sound chosen in the onboarding or the settings (8 sounds, see lib/sounds.ts). */
+  sound?: SoundId;
 };
 
 // SecureStore has no web implementation; the browser preview keeps data in localStorage.
@@ -33,6 +36,8 @@ const HISTORY_KEY = 'history';
 const PENDING_SYNC_KEY = 'pending-sync';
 const JOKERS_KEY = 'jokers';
 const WAKE_CHECK_KEY = 'wake-check';
+const ACCESS_KEY = 'access';
+const TRIAL_END_KEY = 'trial-end';
 
 export type DayRecord = { reps: number; done: boolean };
 
@@ -45,6 +50,7 @@ export const DEFAULT_SETTINGS: Settings = {
   wakeCheck: true,
   bedtimeReminder: true,
   sleepGoalMinutes: 8 * 60,
+  sound: 'aube',
 };
 
 export const SLEEP_GOAL_OPTIONS = [7 * 60, 7.5 * 60, 8 * 60, 8.5 * 60, 9 * 60];
@@ -61,7 +67,41 @@ function readJson<T>(key: string, fallback: T): T {
 
 /** Forgets everything stored on this phone (used by "Supprimer mon compte"). */
 export function clearLocalData() {
-  for (const key of [SETTINGS_KEY, HISTORY_KEY, PENDING_SYNC_KEY, JOKERS_KEY, WAKE_CHECK_KEY]) store.removeItem(key);
+  for (const key of [SETTINGS_KEY, HISTORY_KEY, PENDING_SYNC_KEY, JOKERS_KEY, WAKE_CHECK_KEY, ACCESS_KEY, TRIAL_END_KEY]) store.removeItem(key);
+}
+
+// --- Access (build 6, 21/12/2026) ------------------------------------------------------------
+// New users go through the onboarding and a paywall they can't skip (free week, then a subscription).
+// People who installed Debout before that keep the freemium they signed up for: the alarm and the
+// push-ups stay free for them, forever. Told apart once, at the first launch of build 6: anyone who
+// already has settings saved by then is an early user.
+
+export type Access = 'early-free' | 'subscription';
+
+/** Called first thing at launch, before the new onboarding can save any settings. */
+export function rememberEarlyUser() {
+  if (store.getItem(ACCESS_KEY)) return;
+  if (getSettings() != null) store.setItem(ACCESS_KEY, 'early-free');
+}
+
+export function getAccess(): Access {
+  return store.getItem(ACCESS_KEY) === 'early-free' ? 'early-free' : 'subscription';
+}
+
+/** The new onboarding marks its users as paying ones (the paywall can't be closed). */
+export function setSubscriptionAccess() {
+  store.setItem(ACCESS_KEY, 'subscription');
+}
+
+/** End of the free week, from RevenueCat, to send the "ends in 2 days" reminder. Null when none. */
+export function getTrialEnd(): Date | null {
+  const raw = store.getItem(TRIAL_END_KEY);
+  return raw ? new Date(raw) : null;
+}
+
+export function setTrialEnd(date: Date | null) {
+  if (date) store.setItem(TRIAL_END_KEY, date.toISOString());
+  else store.removeItem(TRIAL_END_KEY);
 }
 
 export function getSettings(): Settings | null {

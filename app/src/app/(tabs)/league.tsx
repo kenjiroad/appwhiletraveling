@@ -11,7 +11,7 @@ import { Body, Eyebrow, GhostButton, Glass, Label, PrimaryButton, Serif } from '
 import { fetchLeague, getLeague, IS_DEMO_LEAGUE, LEAGUE, type LeaguePlayer } from '@/lib/league';
 import { MASCOT_LEVELS } from '@/lib/mascot';
 import { getXp, rankFor } from '@/lib/progress';
-import { useProStatus } from '@/lib/purchases';
+import { useProLocked } from '@/lib/purchases';
 import { getSettings } from '@/lib/storage';
 import { colors, fonts, gradients, radius } from '@/lib/theme';
 
@@ -29,7 +29,7 @@ function Avatar({ player, size = 40 }: { player: LeaguePlayer; size?: number }) 
 
 export default function LeagueScreen() {
   const [players, setPlayers] = useState(loadPlayers);
-  const locked = useProStatus() === false;
+  const locked = useProLocked();
   useFocusEffect(
     useCallback(() => {
       let active = true;

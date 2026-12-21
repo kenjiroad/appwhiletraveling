@@ -59,6 +59,11 @@ public final class DeboutAlarmModule: Module {
       #endif
     }
 
+    /// The alarm sound: a .wav file copied into the app (see app.json, expo-notifications "sounds"). Empty = iOS default.
+    Function("setSound") { (fileName: String) in
+      UserDefaults.standard.set(fileName, forKey: "debout.sound")
+    }
+
     // --- Lock screen "sleep" Live Activity (see app/targets/sleep) ---
 
     Function("areLiveActivitiesEnabled") { () -> Bool in
@@ -178,9 +183,16 @@ enum DeboutAlarmScheduler {
       schedule: .fixed(date),
       attributes: attributes,
       secondaryIntent: withChallengeButton ? OpenChallengeIntent(alarmID: id.uuidString) : nil,
-      sound: .default
+      sound: alarmSound
     )
     _ = try await AlarmManager.shared.schedule(id: id, configuration: configuration)
+  }
+
+  /// The sound chosen in the app, if its file really is in the app; otherwise the iOS alarm sound.
+  private static var alarmSound: AlertConfiguration.AlertSound {
+    guard let name = UserDefaults.standard.string(forKey: "debout.sound"), !name.isEmpty,
+          Bundle.main.url(forResource: name, withExtension: nil) != nil else { return .default }
+    return .named(name)
   }
 
   static func cancel(where shouldCancel: (Double) -> Bool) {

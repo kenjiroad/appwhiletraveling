@@ -47,6 +47,12 @@ Gratuit jusqu'à 2 500 $ de revenus par mois.
 Sur l'iPhone : Réglages → App Store → **Compte Sandbox** (un compte de test créé dans App Store Connect →
 Utilisateurs et accès → Sandbox). Les achats de test sont gratuits.
 
+## Décision du 21/12/2026 : retour au paywall obligatoire, pour les nouveaux (build 6)
+
+Après un nouvel onboarding (essai des pompes en vrai avant de payer), le paywall ne se ferme plus : semaine gratuite
+ou abonnement. Les personnes qui avaient installé Debout avant le build 6 gardent le freemium. Code :
+`mustSubscribe()` et `useProLocked()` dans `purchases.ts`. Détails : [30-build-6-onboarding-paywall.md](30-build-6-onboarding-paywall.md).
+
 ## Décision : paywall obligatoire (option A, 26/10/2026) — remplacée le 16/12 par le freemium (voir plus bas)
 
 Comme Erly : après l'onboarding, il faut lancer l'essai gratuit (1 semaine depuis le 04/11) (ou payer) pour utiliser l'app.

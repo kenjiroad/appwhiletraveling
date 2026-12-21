@@ -1,12 +1,12 @@
 import { router } from 'expo-router';
 
 import { ChoiceRow } from '@/components/choice-row';
-import { useProStatus } from '@/lib/purchases';
+import { useProLocked } from '@/lib/purchases';
 import type { Exercise } from '../../modules/rep-counter';
 
 /** Push-ups or squats. Squats are part of Debout Pro: without it, tapping them opens the paywall instead. */
 export function ExerciseChoice({ value, onChange }: { value: Exercise; onChange: (exercise: Exercise) => void }) {
-  const squatsLocked = useProStatus() === false;
+  const squatsLocked = useProLocked();
   return (
     <ChoiceRow
       value={value}

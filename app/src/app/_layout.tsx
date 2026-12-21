@@ -14,11 +14,15 @@ import { useEffect } from 'react';
 
 import { syncNow } from '@/lib/sync';
 import { colors, fonts } from '@/lib/theme';
-import { initPurchases, requiresSubscription } from '@/lib/purchases';
+import { initPurchases } from '@/lib/purchases';
 import { startSleepActivitySync } from '@/lib/sleep';
+import { rememberEarlyUser } from '@/lib/storage';
 import { useAlarmResponse } from '@/lib/use-alarm-response';
 
 SplashScreen.preventAutoHideAsync();
+
+// Before anything else: people who used Debout before build 6 keep their free alarm (see storage.ts).
+rememberEarlyUser();
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -65,7 +69,7 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
         <Stack.Screen name="challenge" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
-        <Stack.Screen name="paywall" options={{ presentation: 'modal', gestureEnabled: !requiresSubscription }} />
+        <Stack.Screen name="paywall" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
         <Stack.Screen name="settings" options={{ presentation: 'modal' }} />
       </Stack>
     </ThemeProvider>

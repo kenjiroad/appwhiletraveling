@@ -9,6 +9,8 @@ type DeboutAlarmModule = {
   cancelBetween(start: number, end: number): void;
   cancelAll(): void;
   scheduledCount(): number;
+  /** Missing on builds before 6. */
+  setSound?(fileName: string): void;
   areLiveActivitiesEnabled(): boolean;
   startSleepActivity(alarmTimestamp: number, challenge: string, withPush: boolean): boolean;
   refreshSleepActivity?(): void;
@@ -42,6 +44,11 @@ export async function scheduleAlarmKitAsync(rings: { date: Date; title: string }
     rings.map((r) => r.date.getTime()),
     rings.map((r) => r.title)
   );
+}
+
+/** The sound AlarmKit rings with (a file name such as "aube.wav"). Builds before 6 keep the iOS sound. */
+export function setAlarmKitSound(fileName: string) {
+  if (isAlarmKitSupported) nativeModule!.setSound?.(fileName);
 }
 
 export function cancelAlarmKitBetween(start: Date, end: Date) {

@@ -306,6 +306,19 @@ Premier bilan, chiffres à l'appui : 11 inscrits, 3 vrais utilisateurs (dont Sta
 Décision : le **freemium**. Le réveil et les pompes deviennent gratuits pour toujours ; la ligue, les squats et la
 marmotte de nuit passent dans Debout Pro. Le tout part en mise à jour à distance, sans repasser par Apple.
 
+## Chapitre 14 — Retour au paywall, mais avec un vrai onboarding (21 décembre)
+
+Cinq jours plus tard, Kenji installe le concurrent BedOut et filme tout son onboarding : 35 écrans, des questions, un
+calcul du temps perdu, et surtout **on fait ses pompes pour de vrai avant de payer**. Le déclic : le problème du
+premier paywall n'était peut-être pas le prix, mais d'arriver devant sans avoir rien vécu.
+
+> « Je pense qu'on va faire du paywall. Comme ça, ça va être plus cool, et on aura la main sur un peu tout. »
+
+Le build 6 : 18 écrans où le texte arrive mot par mot, 5 pompes comptées par la caméra avant le paywall, la demande de
+note juste après la victoire, 8 sonneries composées par code, un « Je m'engage » à maintenir appuyé pendant que la
+marmotte se lève, et un paywall qui rassure (« Rien à payer aujourd'hui », la frise de la semaine gratuite, un vrai
+rappel 2 jours avant). Les premiers utilisateurs, eux, gardent le gratuit qu'on leur avait promis.
+
 ---
 
 ## Ce qui reste à faire

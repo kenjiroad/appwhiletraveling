@@ -52,10 +52,18 @@ Ta liste perso, dans l'ordre. Je la mets à jour à chaque étape.
 - [ ] Créer les comptes `debout.matin` et `la.marmotte.debout` (TikTok + Instagram)
 - [ ] Publier C1 lundi 22/12 (carrousel prêt dans `design/videos-test/carrousels/`)
 - [ ] Séance de tournage (1 h, liste dans le doc 28) → dossier Google Drive « Debout vidéos »
-- [ ] Donner l'accès RevenueCat en lecture : clé V2 « Read only » → environnement Claude → Network secrets
-      (`api.revenuecat.com`, en-tête `Authorization`, valeur `Bearer sk_…`), puis nouvelle session
-- [ ] Décider du **build 6** : sans lui, la 1re ouverture montre encore l'ancien paywall obligatoire
-- [ ] Feu vert pour le **nouvel onboarding + 8 sonneries** (doc 29) : ça part dans le build 6, car une mise à jour à distance n'atteint pas le 1er lancement
+- [x] Accès RevenueCat en lecture pour Claude ✅ 21/12 (vérifié : 2 essais en cours, 36 nouveaux clients sur 28 jours)
+- [x] Build 6 décidé ✅ 21/12 : nouvel onboarding + 8 sonneries + paywall obligatoire pour les nouveaux (doc 30)
+
+## 📱 Build 6 (version 1.1.0) — voir [30-build-6-onboarding-paywall.md](30-build-6-onboarding-paywall.md)
+
+- [ ] Récupérer la branche `claude/peaceful-heisenberg-gkyxea` (ou me demander de la fusionner), puis lancer le build
+      (Terminal, dans le dossier `app/`) : `npx eas-cli build --profile production --platform ios --auto-submit`
+- [ ] TestFlight : **désinstaller Debout d'abord** (sinon tu es « ancien » et tu ne vois pas le nouvel onboarding),
+      puis tout parcourir : l'essai des 5 pompes, la sonnerie, « Je m'engage », le paywall avec les vrais prix
+- [ ] Écouter les 8 sonneries (Réglages de l'app) et me dire si un son est à refaire
+- [ ] Bouton « Tester dans 1 min » : vérifier que le réveil sonne avec la sonnerie choisie
+- [ ] App Store Connect → nouvelle version **1.1** → textes du doc 23 §10 → envoyer à Apple
 
 ## 🆓 Passage au freemium (16/12)
 

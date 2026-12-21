@@ -15,34 +15,53 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Aurora } from "@/components/aurora";
 import { Mascot } from "@/components/mascot";
-import { Body, Eyebrow, PrimaryButton, Serif } from "@/components/ui";
+import { RevealText } from "@/components/reveal-text";
+import { Body, Eyebrow, PrimaryButton } from "@/components/ui";
 import { PRIVACY_URL, TERMS_URL } from "@/lib/links";
-import { MASCOT_LEVELS } from "@/lib/mascot";
+import { getAccess } from "@/lib/storage";
+import { MASCOT_LEVELS, MASCOT_POSES } from "@/lib/mascot";
 import {
   loadPlans,
+  mustSubscribe,
   PLANS,
   purchase,
-  requiresSubscription,
   restore,
+  TRIAL_DAYS,
   useProStatus,
   type Plan,
 } from "@/lib/purchases";
 import { colors, fonts, radius } from "@/lib/theme";
 
-// What Debout Pro adds. The alarm and the push-ups stay free (freemium, 16/12/2026).
-const BENEFITS = [
+// Early users (before build 6) keep the free alarm: for them, Pro only adds these.
+const PRO_EXTRAS = [
   "La ligue de la semaine contre tes potes",
   "Les squats, en plus des pompes",
   "Ta marmotte de nuit sur l’écran verrouillé",
 ];
 
+/** The reminder arrives this many days before the first payment (see scheduleTrialReminder in alarm.ts). */
+const REMINDER_DAYS_BEFORE = 2;
+
+function dayLabel(daysFromNow: number) {
+  const date = new Date(Date.now() + daysFromNow * 86_400_000);
+  const text = date.toLocaleDateString("fr-FR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  });
+  return text.charAt(0).toUpperCase() + text.slice(1); // "Samedi 26 décembre"
+}
+
+
 export default function PaywallScreen() {
   const [selected, setSelected] = useState<Plan["id"]>("yearly");
   const [plans, setPlans] = useState(PLANS);
   const [busy, setBusy] = useState(false);
-  // Freemium: the paywall can always be closed ("Plus tard" leads to the free app).
   const pro = useProStatus();
-  const canClose = !requiresSubscription || pro === true;
+  // New users (build 6) see the free week told day by day, and can't close it (except in demo mode).
+  // Early users (before build 6) see what Pro adds to their free alarm, with "Plus tard".
+  const hard = getAccess() === "subscription";
+  const canClose = !mustSubscribe() || pro === true;
 
   const close = () =>
     router.canGoBack() ? router.back() : router.replace("/");
@@ -80,9 +99,14 @@ export default function PaywallScreen() {
     }
   };
 
-  // Everything must fit, legal links included (Apple checks): smaller hero below Pro Max sizes, and scroll as a last resort.
+  // Everything must fit, legal links included (Apple checks): smaller pieces below Pro Max sizes, scroll as a last resort.
   const { height } = useWindowDimensions();
   const compact = height < 900;
+  // iPhone SE and mini: no mascot, so the button stays on screen without scrolling.
+  const tiny = height < 720;
+  const yearly = plans.find((p) => p.id === "yearly");
+  const hasTrial = selected === "yearly" && /gratuit/.test(yearly?.detail ?? "");
+  const cta = plans.find((p) => p.id === selected)?.cta ?? "Continuer";
 
   return (
     <View style={styles.screen}>
@@ -98,50 +122,117 @@ export default function PaywallScreen() {
               <Text style={styles.closeText}>Plus tard</Text>
             </Pressable>
           ) : (
-            <View style={styles.closePlaceholder} />
+            <Pressable
+              onPress={restorePurchases}
+              hitSlop={12}
+              style={styles.close}
+            >
+              <Text style={styles.closeText}>Restaurer</Text>
+            </Pressable>
           )}
 
-          <Animated.View entering={FadeInDown.duration(500)}>
-            <Mascot
-              source={MASCOT_LEVELS[7]}
-              size={compact ? 104 : 150}
-              idle="float"
-            />
-            <Eyebrow>Debout Pro</Eyebrow>
-            <Serif
-              style={{
-                fontSize: compact ? 42 : 52,
-                lineHeight: compact ? 46 : 56,
-              }}
-            >
-              Chaque matin,{"\n"}tu gagnes.
-            </Serif>
-          </Animated.View>
+          {hard ? (
+            <>
+              {!tiny && (
+                <Animated.View
+                  entering={FadeInDown.duration(500)}
+                  style={{ alignItems: "center" }}
+                >
+                  <Mascot
+                    source={MASCOT_POSES.wake}
+                    size={compact ? 92 : 130}
+                    idle="float"
+                  />
+                </Animated.View>
+              )}
+              <RevealText
+                text={"Essaie Debout\ngratuitement."}
+                delay={150}
+                style={{
+                  fontSize: compact ? 40 : 48,
+                  lineHeight: compact ? 44 : 54,
+                }}
+              />
+              <Animated.View entering={FadeInDown.delay(700).duration(500)}>
+                <Text style={styles.noCharge}>Rien à payer aujourd’hui.</Text>
+              </Animated.View>
 
-          <Animated.View
-            entering={FadeInDown.delay(150).duration(500)}
-            style={styles.benefits}
-          >
-            {BENEFITS.map((text) => (
-              <View key={text} style={styles.benefit}>
-                <View style={styles.bullet} />
-                <Body style={{ flex: 1, color: colors.text }}>{text}</Body>
+              {/* The free week, told day by day: nobody gets charged by surprise. */}
+              <Animated.View
+                entering={FadeInDown.delay(900).duration(500)}
+                style={[styles.timeline, compact && { marginTop: 14 }]}
+              >
+                <View style={styles.rail} />
+                {[
+                  {
+                    icon: "🔓",
+                    when: "Aujourd’hui",
+                    what: "Tout est débloqué : réveil, pompes et squats, ligue, marmotte de nuit.",
+                  },
+                  {
+                    icon: "🔔",
+                    when: `Jour ${TRIAL_DAYS - REMINDER_DAYS_BEFORE} · ${dayLabel(TRIAL_DAYS - REMINDER_DAYS_BEFORE)}`,
+                    what: "On te prévient par notification que l’essai se termine.",
+                  },
+                  {
+                    icon: "⭐",
+                    when: `Jour ${TRIAL_DAYS} · ${dayLabel(TRIAL_DAYS)}`,
+                    what: "L’abonnement commence. Annule avant, et tu ne paies rien.",
+                  },
+                ].map((item) => (
+                  <View key={item.icon} style={styles.event}>
+                    <View style={styles.dot}>
+                      <Text style={{ fontSize: 15 }}>{item.icon}</Text>
+                    </View>
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.when}>{item.when}</Text>
+                      <Body style={styles.what}>{item.what}</Body>
+                    </View>
+                  </View>
+                ))}
+              </Animated.View>
+            </>
+          ) : (
+            <Animated.View entering={FadeInDown.duration(500)}>
+              <Mascot
+                source={MASCOT_LEVELS[7]}
+                size={compact ? 104 : 150}
+                idle="float"
+              />
+              <Eyebrow>Debout Pro</Eyebrow>
+              <RevealText
+                text={"Chaque matin,\ntu gagnes."}
+                style={{
+                  fontSize: compact ? 42 : 52,
+                  lineHeight: compact ? 46 : 56,
+                }}
+              />
+              <View style={styles.extras}>
+                {PRO_EXTRAS.map((text) => (
+                  <View key={text} style={styles.extra}>
+                    <View style={styles.bullet} />
+                    <Body style={{ flex: 1, color: colors.text }}>{text}</Body>
+                  </View>
+                ))}
+                <Body style={{ fontSize: 14, marginTop: 4 }}>
+                  Le réveil et les pompes restent gratuits pour toi, pour
+                  toujours.
+                </Body>
               </View>
-            ))}
-            <Body style={styles.free}>
-              Le réveil et les pompes restent gratuits, pour toujours.
-            </Body>
-          </Animated.View>
+            </Animated.View>
+          )}
 
-          <View style={{ flex: 1 }} />
+          <View style={{ flex: 1, minHeight: 16 }} />
 
-          <Animated.View entering={FadeInDown.delay(300).duration(500)}>
+          <Animated.View entering={FadeInDown.delay(1100).duration(500)}>
             {plans.map((plan) => {
               const isSelected = selected === plan.id;
               return (
                 <Pressable
                   key={plan.id}
                   onPress={() => setSelected(plan.id)}
+                  accessibilityRole="radio"
+                  accessibilityState={{ selected: isSelected }}
                   style={[styles.plan, isSelected && styles.planSelected]}
                 >
                   {plan.id === "yearly" && (
@@ -159,19 +250,16 @@ export default function PaywallScreen() {
               );
             })}
 
-            <PrimaryButton
-              label={plans.find((p) => p.id === selected)?.cta ?? "Continuer"}
-              breathing
-              onPress={buy}
-            />
-            <Pressable onPress={restorePurchases} style={styles.restore}>
-              <Text style={styles.restoreText}>
-                Restaurer mes achats · Annulable à tout moment
-              </Text>
-            </Pressable>
+            <PrimaryButton label={cta} breathing onPress={buy} />
+            <Text style={styles.reassure}>
+              {hasTrial
+                ? `${TRIAL_DAYS} jours gratuits, puis ${yearly?.price}. Annulable à tout moment.`
+                : "Sans engagement. Annulable à tout moment."}
+            </Text>
             <Text style={styles.legal}>
               Renouvellement automatique sauf résiliation au moins 24 h avant la
-              fin de la période, dans les réglages de ton compte Apple.{" "}
+              fin de la période (ou de l’essai), dans les réglages de ton compte
+              Apple.{" "}
               <Text
                 style={styles.link}
                 onPress={() => Linking.openURL(TERMS_URL)}
@@ -185,6 +273,14 @@ export default function PaywallScreen() {
               >
                 Confidentialité
               </Text>
+              {canClose ? (
+                <>
+                  {" · "}
+                  <Text style={styles.link} onPress={restorePurchases}>
+                    Restaurer
+                  </Text>
+                </>
+              ) : null}
             </Text>
           </Animated.View>
         </ScrollView>
@@ -195,17 +291,47 @@ export default function PaywallScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.night },
-  safe: { flexGrow: 1, padding: 24 },
-  close: { alignSelf: "flex-end" },
-  closePlaceholder: { height: 18 },
+  safe: { flexGrow: 1, padding: 24, paddingTop: 12 },
+  close: { alignSelf: "flex-end", minHeight: 22 },
   closeText: {
     color: colors.textMuted,
     fontFamily: fonts.medium,
     fontSize: 15,
   },
-  benefits: { gap: 12, marginTop: 20 },
-  benefit: { flexDirection: "row", alignItems: "center", gap: 12 },
-  free: { fontSize: 14, marginTop: 4 },
+  noCharge: {
+    color: colors.gold,
+    fontFamily: fonts.semibold,
+    fontSize: 18,
+    marginTop: 6,
+  },
+  timeline: { marginTop: 22, gap: 16 },
+  rail: {
+    position: "absolute",
+    left: 17,
+    top: 20,
+    bottom: 20,
+    width: 2,
+    backgroundColor: "rgba(255,196,107,0.35)",
+  },
+  event: { flexDirection: "row", gap: 14, alignItems: "flex-start" },
+  dot: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: colors.nightHigh,
+    borderColor: colors.gold,
+    borderWidth: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  when: {
+    color: colors.text,
+    fontFamily: fonts.semibold,
+    fontSize: 15,
+  },
+  what: { fontSize: 14, lineHeight: 20 },
+  extras: { gap: 12, marginTop: 20 },
+  extra: { flexDirection: "row", alignItems: "center", gap: 12 },
   bullet: {
     width: 8,
     height: 8,
@@ -262,11 +388,12 @@ const styles = StyleSheet.create({
     marginLeft: 8,
     flexShrink: 0,
   },
-  restore: { paddingVertical: 14, alignItems: "center" },
-  restoreText: {
+  reassure: {
     color: colors.textMuted,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     fontSize: 13,
+    textAlign: "center",
+    paddingVertical: 12,
   },
   legal: {
     color: colors.textFaint,

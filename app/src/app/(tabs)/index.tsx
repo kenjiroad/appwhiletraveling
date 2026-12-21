@@ -13,7 +13,7 @@ import { ensureAlarmPermissionAsync, scheduleAlarms } from '@/lib/alarm';
 import { EXERCISE_LABELS, formatTime } from '@/lib/exercises';
 import { MASCOT_LEVELS } from '@/lib/mascot';
 import { getXp, rankFor } from '@/lib/progress';
-import { useProStatus } from '@/lib/purchases';
+import { useProLocked } from '@/lib/purchases';
 import { canSayGoodnight, sayGoodnight, type GoodnightResult } from '@/lib/sleep';
 import { getJokerCount, getSettings, getStreak, isTodayCompleted } from '@/lib/storage';
 import { colors, fonts } from '@/lib/theme';
@@ -34,7 +34,7 @@ export default function AlarmScreen() {
   const [data, setData] = useState(load);
   const [hop, setHop] = useState(0);
   const [goodnight, setGoodnight] = useState<GoodnightResult | null>(null);
-  const nightLocked = useProStatus() === false;
+  const nightLocked = useProLocked();
 
   useFocusEffect(
     useCallback(() => {

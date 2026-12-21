@@ -191,6 +191,13 @@ Plan de 14 publications (22–28/12) sur 2 comptes, 3 carrousels prêts dans la 
 ≈ 35 écrans : questions et miroir, **essai des pompes en vrai avant le paywall**, note demandée après la victoire, choix de la sonnerie, engagement, paywall qui rassure (frise de l'essai). Proposition pour Debout : nouvel onboarding de 16 écrans + 8 sonneries, dans un **build 6** (une mise à jour à distance n'atteint pas le 1er lancement). En attente du feu vert de Kenji.
 → Détails : [29-onboarding-bedout.md](29-onboarding-bedout.md)
 
+## Build 6 codé : nouvel onboarding, paywall obligatoire, 8 sonneries ✅ (21/12/2026)
+Feu vert de Kenji. 18 écrans (texte mot par mot, miroir calculé, **5 pompes en vrai avant de payer**, note après la
+victoire, sonnerie, « Je m'engage » à maintenir), puis paywall **non refermable** pour les nouveaux (frise de la semaine
+gratuite + rappel réel à J-2). Les anciens gardent le gratuit. Prix inchangés (29,99 €/an + 7 jours, 7,99 €/mois).
+Version 1.1.0. Reste : le build EAS et TestFlight.
+→ Détails : [30-build-6-onboarding-paywall.md](30-build-6-onboarding-paywall.md)
+
 ## Étape 15 — Compte Apple Developer + premier build EAS (à faire)
 
 ## Analyse des concurrents — faite ✅ (28/10/2026)
