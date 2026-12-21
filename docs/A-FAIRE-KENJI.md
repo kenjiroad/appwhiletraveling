@@ -53,6 +53,7 @@ Ta liste perso, dans l'ordre. Je la mets à jour à chaque étape.
 - [ ] Publier C1 lundi 22/12 (carrousel prêt dans `design/videos-test/carrousels/`)
 - [ ] Séance de tournage (1 h, liste dans le doc 28) → dossier Google Drive « Debout vidéos »
 - [x] Accès RevenueCat en lecture pour Claude ✅ 21/12 (vérifié : 2 essais en cours, 36 nouveaux clients sur 28 jours)
+- [ ] Supprimer l'ancienne clé secrète **V1** dans RevenueCat → API keys (elle a souvent tous les droits)
 - [x] Build 6 décidé ✅ 21/12 : nouvel onboarding + 8 sonneries + paywall obligatoire pour les nouveaux (doc 30)
 
 ## 📱 Build 6 (version 1.1.0) — voir [30-build-6-onboarding-paywall.md](30-build-6-onboarding-paywall.md)

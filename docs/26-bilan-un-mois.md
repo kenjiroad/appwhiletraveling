@@ -43,3 +43,19 @@ RevenueCat : pas d'accès direct (chiffres donnés par Kenji : 48 « customers �
 3. **Distribution** : une vidéo par jour pendant 2 semaines à partir de `25-histoire-de-debout.md` ; objectif
    100 nouvelles installations pour juger le nouveau paywall.
 4. **Mesure** : suivre chaque semaine les essais lancés dans RevenueCat (ou donner à Claude un accès en lecture).
+
+## RevenueCat, lu par l'API le 21/12/2026 (clé en lecture seule)
+
+| Chiffre | Valeur |
+|---|---|
+| Personnes vues par RevenueCat depuis le 08/11 | **58** (36 sur les 28 derniers jours) |
+| Pays | France 32, Canada 7, Suisse 6, États-Unis 6, Outre-mer 5, Belgique 1, Maroc 1 |
+| Nouveaux par jour | pic du lancement le 19/11 (11), puis 1 à 4 par jour ; **19/12 : 2, 20/12 : 2, 21/12 : 4** (après la vidéo) |
+| Essais gratuits lancés (hors test) | **6**, tous sur l'annuel 29,99 € |
+| Essais terminés | 4, **tous annulés avant la fin** (dont celui de Kenji) |
+| **Essais en cours** | **2, lancés le 21/12** (France et Martinique), renouvellement automatique actif : 1ers paiements possibles le **28/12** |
+| Accès à vie offerts | 4 |
+| Abonnés payants, revenus | 0, 0 € |
+
+À noter : ces 2 essais viennent très probablement de **l'ancien paywall obligatoire** que le build 5 montre au 1er
+lancement (le freemium ne s'applique qu'au 2e). Ils ont donc peut-être lancé l'essai « pour entrer ». Le build 6 règle ça.
