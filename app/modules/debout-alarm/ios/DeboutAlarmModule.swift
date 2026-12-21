@@ -2,6 +2,7 @@ import ExpoModulesCore
 import Foundation
 
 #if canImport(AlarmKit)
+import ActivityKit
 import AlarmKit
 import AppIntents
 import SwiftUI
