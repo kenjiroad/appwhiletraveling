@@ -47,6 +47,15 @@ Ta liste perso, dans l'ordre. Je la mets à jour à chaque étape.
 - [ ] Accès à vie pour Lucho et Tess : ils rouvrent l'app (Supabase réveillé) → leurs pseudos apparaissent dans
       `profiles` → RevenueCat → Customers → Grant `debout_pro` Lifetime
 
+## 🎬 Test vidéo (22–28/12) — voir [28-test-videos-une-semaine.md](28-test-videos-une-semaine.md)
+
+- [ ] Créer les comptes `debout.matin` et `la.marmotte.debout` (TikTok + Instagram)
+- [ ] Publier C1 lundi 22/12 (carrousel prêt dans `design/videos-test/carrousels/`)
+- [ ] Séance de tournage (1 h, liste dans le doc 28) → dossier Google Drive « Debout vidéos »
+- [ ] Donner l'accès RevenueCat en lecture : clé V2 « Read only » → environnement Claude → Network secrets
+      (`api.revenuecat.com`, en-tête `Authorization`, valeur `Bearer sk_…`), puis nouvelle session
+- [ ] Décider du **build 6** : sans lui, la 1re ouverture montre encore l'ancien paywall obligatoire
+
 ## 🆓 Passage au freemium (16/12)
 
 - [x] Nouveau ZIP + `npm install` ✅ 20/12

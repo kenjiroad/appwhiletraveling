@@ -32,6 +32,7 @@ Construite en voyageant, sans Mac : Expo + EAS Build.
 - 04/11/2026 — Lancement payant : 29,99 €/an avec **1 semaine gratuite**, 7,99 €/mois. Vraie ligue Supabase. Réveil testé : il sonne ✅. Nom : « Debout » (marmotte = mascotte).
 - 19/11/2026 — **Debout accepté par Apple** et publié (version 1.0, build 5). Envoyé le 18/11.
 - 16/12/2026 — **Freemium** (remplace le paywall obligatoire) : réveil, pompes, série, jokers, évolution et story gratuits pour toujours ; **Debout Pro** = ligue complète, squats, marmotte de nuit. Cause : 0 essai lancé par les inconnus en 4 semaines (`docs/26`).
+- 21/12/2026 — Feu vert : **test vidéo d'une semaine** (22–28/12), 14 publications sur 2 comptes, moitié IA, moitié hybride ; jamais de fausse personne ni de faux témoignage (`docs/28`).
 - 22/10/2026 — Ordre : valider la DA → compte Apple Developer + premier build EAS → comptes + vraie ligue → AlarmKit + RevenueCat.
 
 ## À confirmer (🟡)

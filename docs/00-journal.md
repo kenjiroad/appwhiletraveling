@@ -183,6 +183,10 @@ Sorti en avril, ≈ 900 notes, vendu dans le monde entier, créateur qui se film
 fréquentes. Leçon pour Debout : le contenu du créateur et un ambassadeur avant tout.
 → Détails : [27-concurrent-bedout.md](27-concurrent-bedout.md)
 
+## Test vidéo d'une semaine — préparé ✅ (21/12/2026)
+Plan de 14 publications (22–28/12) sur 2 comptes, 3 carrousels prêts dans la DA « Aube », liste de tournage pour Kenji.
+→ Détails : [28-test-videos-une-semaine.md](28-test-videos-une-semaine.md)
+
 ## Étape 15 — Compte Apple Developer + premier build EAS (à faire)
 
 ## Analyse des concurrents — faite ✅ (28/10/2026)
