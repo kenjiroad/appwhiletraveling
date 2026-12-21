@@ -78,3 +78,7 @@ Sources du complément : [RTBF](https://www.rtbf.be/article/on-a-trouve-une-app-
 [ByeBed vs BedOut](https://byebed.com/blog/byebed-vs-bedout/) · [TikTok @pushclock.app](https://www.tiktok.com/@pushclock.app) ·
 [Social Growth Engineers – PushClock](https://www.socialgrowthengineers.com/how-pushclock-hit-40k-mrr-with-347m-views-and-one-standout-creator) ·
 [Handler – silent UGC](https://gethandler.ai/outliers/fitness-alarm-apps-tiktok-silent-ugc/)
+
+## Paywall vu en vrai (21/12/2026)
+
+Enregistré par Kenji : Annuel **39,99 €/an** (affiché « 0,76 €/semaine ») avec **3 jours d'essai**, présélectionné, et Hebdo **4,99 €/semaine**. Avant les prix : « Rien à payer aujourd'hui », « On te prévient avant la fin de l'essai », et une frise (aujourd'hui → rappel à J+2 → début à J+3). L'onboarding complet est analysé dans [29-onboarding-bedout.md](29-onboarding-bedout.md).

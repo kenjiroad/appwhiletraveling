@@ -187,6 +187,10 @@ fréquentes. Leçon pour Debout : le contenu du créateur et un ambassadeur avan
 Plan de 14 publications (22–28/12) sur 2 comptes, 3 carrousels prêts dans la DA « Aube », liste de tournage pour Kenji.
 → Détails : [28-test-videos-une-semaine.md](28-test-videos-une-semaine.md)
 
+## Onboarding de BedOut analysé ✅ (21/12/2026)
+≈ 35 écrans : questions et miroir, **essai des pompes en vrai avant le paywall**, note demandée après la victoire, choix de la sonnerie, engagement, paywall qui rassure (frise de l'essai). Proposition pour Debout : nouvel onboarding de 16 écrans + 8 sonneries, dans un **build 6** (une mise à jour à distance n'atteint pas le 1er lancement). En attente du feu vert de Kenji.
+→ Détails : [29-onboarding-bedout.md](29-onboarding-bedout.md)
+
 ## Étape 15 — Compte Apple Developer + premier build EAS (à faire)
 
 ## Analyse des concurrents — faite ✅ (28/10/2026)

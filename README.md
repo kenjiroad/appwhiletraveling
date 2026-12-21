@@ -43,3 +43,4 @@ il faut un build EAS : voir [docs/09-debout-v1.md](docs/09-debout-v1.md).
 26. [Bilan à un mois](docs/26-bilan-un-mois.md) — chiffres Supabase, diagnostic du paywall, plan pour le 1er client payant
 27. [Concurrent BedOut](docs/27-concurrent-bedout.md) — comment il trouve ses utilisateurs, ce que Debout peut en tirer
 28. [Test vidéo d'une semaine](docs/28-test-videos-une-semaine.md) — 14 publications, 2 comptes, carrousels prêts
+29. [Onboarding de BedOut](docs/29-onboarding-bedout.md) — écran par écran, et le nouvel onboarding + sonneries proposés pour Debout

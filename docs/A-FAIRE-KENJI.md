@@ -55,6 +55,7 @@ Ta liste perso, dans l'ordre. Je la mets à jour à chaque étape.
 - [ ] Donner l'accès RevenueCat en lecture : clé V2 « Read only » → environnement Claude → Network secrets
       (`api.revenuecat.com`, en-tête `Authorization`, valeur `Bearer sk_…`), puis nouvelle session
 - [ ] Décider du **build 6** : sans lui, la 1re ouverture montre encore l'ancien paywall obligatoire
+- [ ] Feu vert pour le **nouvel onboarding + 8 sonneries** (doc 29) : ça part dans le build 6, car une mise à jour à distance n'atteint pas le 1er lancement
 
 ## 🆓 Passage au freemium (16/12)
 
