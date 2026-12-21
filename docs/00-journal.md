@@ -178,6 +178,11 @@ l'onboarding, toujours refermable, et cadenas sur les fonctions Pro. Mise à jou
 publiée par Kenji le 20/12.
 → Détails : [17-abonnements-revenuecat.md](17-abonnements-revenuecat.md), textes App Store : [23-app-store.md](23-app-store.md) §9
 
+## Analyse du concurrent BedOut ✅ (21/12/2026)
+Sorti en avril, ≈ 900 notes, vendu dans le monde entier, créateur qui se filme, presse, missions faciles, mises à jour
+fréquentes. Leçon pour Debout : le contenu du créateur et un ambassadeur avant tout.
+→ Détails : [27-concurrent-bedout.md](27-concurrent-bedout.md)
+
 ## Étape 15 — Compte Apple Developer + premier build EAS (à faire)
 
 ## Analyse des concurrents — faite ✅ (28/10/2026)
