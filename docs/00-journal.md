@@ -198,6 +198,12 @@ gratuite + rappel réel à J-2). Les anciens gardent le gratuit. Prix inchangés
 Version 1.1.0. Build EAS n° 8 réussi et envoyé à TestFlight le 21/12 (le n° 7 avait échoué : import ActivityKit manquant). Reste : tester dans TestFlight.
 → Détails : [30-build-6-onboarding-paywall.md](30-build-6-onboarding-paywall.md)
 
+## Point à J+6 du freemium ✅ (26/12/2026)
+17 comptes (+4 depuis le 16/12). Les 4 nouveaux (après la vidéo) ont fait 8 défis et 110 pompes ; FJ en a fait 5 et revient.
+Aucun ancien utilisateur n'est revenu. 9 personnes vues par RevenueCat depuis le 20/12 mais 4 profils seulement. 2 essais
+en cours (fin le 28/12), 0 payant. Le robot « Garder Supabase éveillé » échoue toujours : secret GitHub à ajouter.
+→ Détails : [26-bilan-un-mois.md](26-bilan-un-mois.md)
+
 ## Étape 15 — Compte Apple Developer + premier build EAS (à faire)
 
 ## Analyse des concurrents — faite ✅ (28/10/2026)

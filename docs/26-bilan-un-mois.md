@@ -59,3 +59,25 @@ RevenueCat : pas d'accès direct (chiffres donnés par Kenji : 48 « customers �
 
 À noter : ces 2 essais viennent très probablement de **l'ancien paywall obligatoire** que le build 5 montre au 1er
 lancement (le freemium ne s'applique qu'au 2e). Ils ont donc peut-être lancé l'essai « pour entrer ». Le build 6 règle ça.
+
+## Point à J+6 du freemium (Supabase lu le 26/12/2026 à 12 h 32, RevenueCat le 23/12)
+
+| Chiffre | 16/12 | 26/12 |
+|---|---|---|
+| Comptes | 13 | **17** (+4) |
+| Profils (pseudo choisi) | 11 | **15** (+4) |
+| Profils ouverts sur les 3 derniers jours | 0 (sur 7 jours) | **2** (FJ, Violeettooow, le 25/12) |
+| Défis faits depuis le 20/12 | — | **8**, **110 pompes**, par 4 personnes |
+
+- **Les 4 nouveaux** ont tous fait au moins un défi : FJ (inscrit le 21/12, **5 défis, 50 pompes, revenu le 25/12**),
+  Violeettooow (22/12, 1 défi de 30, revenue le 25/12), Wawab06 (21/12, 1 défi), Slo (23/12, 1 défi).
+- **Aucun ancien n'est revenu** (Jean, Ethan, Youyou, coco, Em's, Ce don, gigagamerofdeath, Stachmou, Lucho, Tess).
+  Le freemium n'a donc pas réveillé les anciens ; seuls les nouveaux arrivés après la vidéo jouent.
+- RevenueCat (23/12) : **9 nouvelles personnes depuis le 20/12** (2, 5, 2, 0), mais seulement 4 profils créés :
+  5 personnes ont ouvert l'app sans aller jusqu'au pseudo. 2 essais en cours (fin le 28/12), 0 payant.
+- Ces nouveaux sont encore sur le **build 5** (le build 6 est dans TestFlight, pas encore sur l'App Store).
+- Le robot GitHub « Garder Supabase éveillé » **échoue toujours** (encore le 25/12) : le secret
+  `SUPABASE_PUBLISHABLE_KEY` n'est pas ajouté.
+
+**Prochaines actions** : ajouter le secret GitHub ; tester le build 6 dans TestFlight puis l'envoyer à Apple
+(c'est lui qui change le parcours des nouveaux) ; regarder les 2 essais le 28/12.
