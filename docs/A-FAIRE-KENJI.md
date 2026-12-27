@@ -33,10 +33,11 @@ Ta liste perso, dans l'ordre. Je la mets à jour à chaque étape.
 - [x] **Debout accepté par Apple** ✅ 19/11 : « 1.0 Prête pour la distribution » → en ligne sur l'App Store
       (lien : https://apps.apple.com/fr/app/id6830811515 — peut mettre quelques heures à apparaître dans la recherche)
 - [ ] Télécharger Debout depuis le vrai App Store et vérifier que les abonnements sont « Approuvés »
-- [ ] ⚠️ **Supabase en pause** (19/11 ; le plan gratuit met en pause un projet sans activité pendant 7 jours) :
-      cliquer **Resume project**. Option choisie : le « ping » quotidien (fichier `.github/workflows/supabase-reveil.yml`)
-- [ ] Ping : GitHub → Settings → Secrets and variables → Actions → New repository secret →
+- [x] **Supabase en pause** (19/11 ; le plan gratuit met en pause un projet sans activité pendant 7 jours) :
+      cliquer **Resume project** ✅ (projet actif). Option choisie : le « ping » quotidien (fichier `.github/workflows/supabase-reveil.yml`)
+- [x] Ping : GitHub → Settings → Secrets and variables → Actions → New repository secret →
       `SUPABASE_PUBLISHABLE_KEY` = la publishable key de Supabase ; puis Actions → « Garder Supabase éveillé » → Run workflow
+      ✅ 27/12 : secret ajouté, le robot passe au vert (Supabase répond 200)
 - [x] Supabase → SQL Editor → `0004_droits.sql` → Run ✅ 19/11
 - [x] expo.dev → `EXPO_PUBLIC_SUPABASE_URL` corrigée ✅ 19/11
 - [x] Mise à jour à distance publiée ✅ 19/11 : les journaux Supabase montrent compte, pseudo, séances et ligue OK (12:11)
@@ -72,7 +73,7 @@ Ta liste perso, dans l'ordre. Je la mets à jour à chaque étape.
 - [x] Mise à jour à distance « Freemium » publiée ✅ 20/12
 - [ ] App Store Connect → iOS 1.0 → **Texte promotionnel** : le nouveau texte de `23-app-store.md` §9
 - [ ] Écrire à Stachmou et à 2-3 personnes bloquées au paywall (Jean, Ethan, Youyou…) : « l'app est gratuite maintenant »
-- [ ] GitHub → Settings → Secrets → `SUPABASE_PUBLISHABLE_KEY` (le ping échoue tous les jours depuis le 20/11)
+- [x] GitHub → Settings → Secrets → `SUPABASE_PUBLISHABLE_KEY` ✅ 27/12 (le ping passe au vert)
 
 ## Maintenant : l'app sur ton iPhone
 

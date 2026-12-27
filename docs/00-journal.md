@@ -206,7 +206,7 @@ bloc « Mentions légales » sur la page légale (infos de Kenji nécessaires).
 ## Point à J+6 du freemium ✅ (26/12/2026)
 17 comptes (+4 depuis le 16/12). Les 4 nouveaux (après la vidéo) ont fait 8 défis et 110 pompes ; FJ en a fait 5 et revient.
 Aucun ancien utilisateur n'est revenu. 9 personnes vues par RevenueCat depuis le 20/12 mais 4 profils seulement. 2 essais
-en cours (fin le 28/12), 0 payant. Le robot « Garder Supabase éveillé » échoue toujours : secret GitHub à ajouter.
+en cours (fin le 28/12), 0 payant. Robot « Garder Supabase éveillé » : secret GitHub ajouté par Kenji le 27/12, il passe au vert ✅.
 → Détails : [26-bilan-un-mois.md](26-bilan-un-mois.md)
 
 ## Étape 15 — Compte Apple Developer + premier build EAS (à faire)
