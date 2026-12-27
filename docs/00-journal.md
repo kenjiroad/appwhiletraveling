@@ -198,6 +198,11 @@ gratuite + rappel réel à J-2). Les anciens gardent le gratuit. Prix inchangés
 Version 1.1.0. Build EAS n° 8 réussi et envoyé à TestFlight le 21/12 (le n° 7 avait échoué : import ActivityKit manquant). Reste : tester dans TestFlight.
 → Détails : [30-build-6-onboarding-paywall.md](30-build-6-onboarding-paywall.md)
 
+## Vérification légale (vidéo « 375 000 € ») ✅ (27/12/2026)
+4 points sur 6 bons (âge, polices, pas de replay, pas d'e-mails). À corriger : bouton « Résilier » dans l'app,
+bloc « Mentions légales » sur la page légale (infos de Kenji nécessaires).
+→ Détails : [31-conformite-legale.md](31-conformite-legale.md)
+
 ## Étape 15 — Compte Apple Developer + premier build EAS (à faire)
 
 ## Analyse des concurrents — faite ✅ (28/10/2026)
