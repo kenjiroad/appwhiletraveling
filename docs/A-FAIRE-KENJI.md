@@ -61,8 +61,10 @@ Ta liste perso, dans l'ordre. Je la mets à jour à chaque étape.
 
 - [x] Build 6 (version 1.1.0, numéro 8) construit par Claude et envoyé à TestFlight ✅ 21/12
 - [x] Le jeton Expo est rangé dans l'environnement Claude (api.expo.dev) : Claude peut lancer les builds lui-même
-- [ ] TestFlight : **désinstaller Debout d'abord** (sinon tu es « ancien » et tu ne vois pas le nouvel onboarding),
-      puis tout parcourir : l'essai des 5 pompes, la sonnerie, « Je m'engage », le paywall avec les vrais prix
+- [ ] TestFlight : ouvrir l'app, la fermer complètement, la rouvrir (pour recevoir la mise à jour du 28/12), puis
+      **Réglages → appui long (2 s) sur le titre « Réglages »** : l'onboarding se rejoue en aperçu, sans rien
+      enregistrer. Tout parcourir : l'essai des 5 pompes, la sonnerie, « Je m'engage », le paywall avec les vrais prix.
+      (Désinstaller ne suffit pas : Debout range ses données dans le trousseau de l'iPhone, qui n'est pas effacé.)
 - [ ] Écouter les 8 sonneries (Réglages de l'app) et me dire si un son est à refaire
 - [ ] Bouton « Tester dans 1 min » : vérifier que le réveil sonne avec la sonnerie choisie
 - [ ] Mentions légales (doc 31) : donner à Claude ton adresse, un contact direct (téléphone ou formulaire) et ton statut/SIRET,

@@ -215,6 +215,12 @@ Environ 19,80 $ pour Kenji après les taxes et la part d'Apple (30 % sans le Sma
 (France le 21/12, Suisse le 23/12) ont été annulés. 66 personnes vues par RevenueCat, dont 13 depuis le 21/12.
 → Détails : [26-bilan-un-mois.md](26-bilan-un-mois.md)
 
+## Aperçu de l'onboarding pour tester le build 6 ✅ (28/12/2026)
+Kenji ne voyait pas le nouvel onboarding dans TestFlight, même après avoir réinstallé : les données de Debout sont dans le
+trousseau de l'iPhone, qui survit à la suppression de l'app. Ajout d'un appui long sur le titre « Réglages » qui rejoue
+l'onboarding sans rien enregistrer, puis montre le paywall des nouveaux. Publié au build 6 par mise à jour à distance.
+→ Détails : [30-build-6-onboarding-paywall.md](30-build-6-onboarding-paywall.md)
+
 ## Étape 15 — Compte Apple Developer + premier build EAS (à faire)
 
 ## Analyse des concurrents — faite ✅ (28/10/2026)

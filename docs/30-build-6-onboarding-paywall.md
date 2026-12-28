@@ -86,6 +86,14 @@ Au **1er lancement du build 6**, l'app regarde si des réglages sont déjà enre
 C'est enregistré une fois pour toutes sur le téléphone. Si quelqu'un supprime son compte dans l'app puis recommence,
 il est traité comme un nouveau.
 
+Attention : toutes les données de Debout sont dans le **trousseau de l'iPhone** (expo-secure-store), qu'iOS **garde
+quand on supprime l'app**. Supprimer puis réinstaller ne fait donc pas de toi un « nouveau ».
+
+**Aperçu pour tester (28/12)** : dans Réglages, un appui long (1,5 s) sur le titre « Réglages » ouvre
+`/onboarding?apercu=1` : les mêmes écrans, mais rien n'est enregistré (ni réglages, ni accès, ni synchro), on peut
+sortir en glissant depuis le bord gauche, et la fin montre le paywall des nouveaux avec « Fermer l'aperçu ».
+Envoyé au build 6 par mise à jour à distance le 28/12 (même version native, empreinte 46c61e6e…).
+
 Sans abonnement (essai annulé et terminé, paiement arrêté), un nouvel utilisateur retombe sur le paywall et **les
 réveils sont annulés**, comme avant le 16/12.
 
