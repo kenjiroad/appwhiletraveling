@@ -101,6 +101,6 @@ lancement (le freemium ne s'applique qu'au 2e). Ils ont donc peut-être lancé l
 - Nouvelles personnes depuis le 21/12 : 21/12 : 5, 22/12 : 2, 23/12 : 1, 24/12 : 2, 25/12 : 1, 26/12 : 0, 27/12 : 2.
 - Ce client vient du **build 5** (paywall au 1er lancement) : le build 6 n'est pas encore sur l'App Store.
 
-**Bilan des essais depuis le lancement** : 8 essais lancés par des inconnus, **1 devenu payant**, 7 annulés.
+**Bilan des essais depuis la sortie** : 7 essais lancés (dont celui de Kenji), **1 devenu payant**, 6 annulés.
 
 **Prochaines actions** : s'inscrire au Small Business Program (15 % au lieu de 30 %) ; tester puis envoyer le build 6.

@@ -328,7 +328,7 @@ euro gagné par Debout**, 39 jours après la sortie sur l'App Store. L'autre ess
 Ce qu'il en reste vraiment : environ 19,80 $ une fois les taxes et la part d'Apple retirées. Peu d'argent, mais la
 preuve qu'un inconnu, qui ne connaît pas Kenji, a utilisé le réveil pendant une semaine et a décidé de payer.
 
-En chiffres : 66 personnes ont ouvert l'app, 8 inconnus ont lancé un essai, 1 a payé.
+En chiffres : 66 personnes ont ouvert l'app, 7 essais gratuits ont été lancés (dont celui de Kenji), 1 a payé.
 
 ---
 
