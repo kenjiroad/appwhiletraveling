@@ -209,6 +209,12 @@ Aucun ancien utilisateur n'est revenu. 9 personnes vues par RevenueCat depuis le
 en cours (fin le 28/12), 0 payant. Robot « Garder Supabase éveillé » : secret GitHub ajouté par Kenji le 27/12, il passe au vert ✅.
 → Détails : [26-bilan-un-mois.md](26-bilan-un-mois.md)
 
+## 🎉 Premier client payant ✅ (28/12/2026)
+L'essai lancé le 21/12 en Martinique est devenu un abonnement annuel à 29,99 € (renouvellement automatique actif).
+Environ 19,80 $ pour Kenji après les taxes et la part d'Apple (30 % sans le Small Business Program). Les 2 autres essais
+(France le 21/12, Suisse le 23/12) ont été annulés. 66 personnes vues par RevenueCat, dont 13 depuis le 21/12.
+→ Détails : [26-bilan-un-mois.md](26-bilan-un-mois.md)
+
 ## Étape 15 — Compte Apple Developer + premier build EAS (à faire)
 
 ## Analyse des concurrents — faite ✅ (28/10/2026)

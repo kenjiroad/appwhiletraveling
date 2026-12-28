@@ -81,3 +81,26 @@ lancement (le freemium ne s'applique qu'au 2e). Ils ont donc peut-être lancé l
 
 **Prochaines actions** : ajouter le secret GitHub ; tester le build 6 dans TestFlight puis l'envoyer à Apple
 (c'est lui qui change le parcours des nouveaux) ; regarder les 2 essais le 28/12.
+
+## 🎉 Premier client payant (RevenueCat lu le 28/12/2026 à 14 h 07)
+
+| Chiffre | 21/12 | 28/12 |
+|---|---|---|
+| **Abonnés payants** | 0 | **1** (annuel 29,99 €) |
+| Revenus (28 derniers jours) | 0 € | **29,99 €** |
+| MRR (revenu mensuel, l'annuel divisé par 12) | 0 € | **2,50 €** |
+| Essais en cours | 2 | 2 |
+| Personnes vues par RevenueCat | 58 | **66** (13 nouvelles depuis le 21/12) |
+
+- **Essai de Martinique (lancé le 21/12) → payant** le 28/12 à 04 h 32. Renouvellement automatique actif
+  (prochain paiement le 28/12/2027). Estimation de RevenueCat pour ce paiement : 32,11 $ payés, dont 5,35 $ de taxes
+  et 6,96 $ pour Apple ; **il reste environ 19,80 $ pour Kenji**. Apple garde **30 %** tant que l'inscription au
+  Small Business Program n'est pas faite (15 % ensuite).
+- **Essai de France (lancé le 21/12)** : annulé avant la fin (« ne se renouvellera pas »), il se termine le 28/12.
+- **Nouvel essai en Suisse** le 23/12 : déjà annulé lui aussi, il se termine le 30/12.
+- Nouvelles personnes depuis le 21/12 : 21/12 : 5, 22/12 : 2, 23/12 : 1, 24/12 : 2, 25/12 : 1, 26/12 : 0, 27/12 : 2.
+- Ce client vient du **build 5** (paywall au 1er lancement) : le build 6 n'est pas encore sur l'App Store.
+
+**Bilan des essais depuis le lancement** : 8 essais lancés par des inconnus, **1 devenu payant**, 7 annulés.
+
+**Prochaines actions** : s'inscrire au Small Business Program (15 % au lieu de 30 %) ; tester puis envoyer le build 6.

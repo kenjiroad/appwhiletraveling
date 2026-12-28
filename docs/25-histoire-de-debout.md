@@ -319,12 +319,23 @@ note juste après la victoire, 8 sonneries composées par code, un « Je m'engag
 marmotte se lève, et un paywall qui rassure (« Rien à payer aujourd'hui », la frise de la semaine gratuite, un vrai
 rappel 2 jours avant). Les premiers utilisateurs, eux, gardent le gratuit qu'on leur avait promis.
 
+## Chapitre 15 — Le premier client (28 décembre)
+
+Après la vidéo du 21 décembre, deux inconnus lancent la semaine gratuite : un en France, un en Martinique. Sept jours
+d'attente. Le 28 décembre à 4 h 32, l'essai de Martinique se transforme en abonnement annuel : **29,99 €, le premier
+euro gagné par Debout**, 39 jours après la sortie sur l'App Store. L'autre essai, lui, a été annulé avant la fin.
+
+Ce qu'il en reste vraiment : environ 19,80 $ une fois les taxes et la part d'Apple retirées. Peu d'argent, mais la
+preuve qu'un inconnu, qui ne connaît pas Kenji, a utilisé le réveil pendant une semaine et a décidé de payer.
+
+En chiffres : 66 personnes ont ouvert l'app, 8 inconnus ont lancé un essai, 1 a payé.
+
 ---
 
 ## Ce qui reste à faire
 
 - Tester la marmotte de nuit sur l'écran verrouillé.
-- S'inscrire au Small Business Program d'Apple (15 % de commission au lieu de 30 %).
+- S'inscrire au Small Business Program d'Apple (15 % de commission au lieu de 30 %) : urgent depuis le 1er client.
 - Lancer les premières vidéos.
 - Plus tard : bloquer TikTok/Instagram tant que les pompes ne sont pas faites (« étape 3 »).
 
