@@ -1,6 +1,6 @@
 import * as Haptics from "expo-haptics";
 import { activateKeepAwakeAsync, deactivateKeepAwake } from "expo-keep-awake";
-import { router } from "expo-router";
+import { router, useLocalSearchParams, useNavigation } from "expo-router";
 import * as StoreReview from "expo-store-review";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -121,6 +121,14 @@ const enter = (i: number, base = 0) =>
   FadeInDown.delay(base + 80 + i * 110).duration(550);
 
 export default function OnboardingScreen() {
+  // Preview, opened by a long press on the Settings title (to test build 6 on a phone that already uses
+  // Debout): the same screens, but nothing is saved and the phone keeps its access. Swipe back to leave.
+  const { apercu } = useLocalSearchParams<{ apercu?: string }>();
+  const preview = apercu === "1";
+  const navigation = useNavigation();
+  useEffect(() => {
+    if (preview) navigation.setOptions({ gestureEnabled: true });
+  }, [navigation, preview]);
   const [step, setStep] = useState<Step>("hook");
   const [settings, setSettings] = useState<Settings>({
     ...DEFAULT_SETTINGS,
@@ -153,6 +161,11 @@ export default function OnboardingScreen() {
   };
 
   const finish = async () => {
+    if (preview) {
+      // Nothing saved: just show the paywall a new user gets.
+      router.replace("/paywall?apercu=1");
+      return;
+    }
     // From now on this phone is a paying user's: the paywall can't be closed (early users never get here).
     setSubscriptionAccess();
     saveSettings(settings);

@@ -1,4 +1,4 @@
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import {
   Alert,
@@ -60,8 +60,11 @@ export default function PaywallScreen() {
   const pro = useProStatus();
   // New users (build 6) see the free week told day by day, and can't close it (except in demo mode).
   // Early users (before build 6) see what Pro adds to their free alarm, with "Plus tard".
-  const hard = getAccess() === "subscription";
-  const canClose = !mustSubscribe() || pro === true;
+  // Preview of the onboarding (Settings): shows the new users' version, and can still be closed.
+  const { apercu } = useLocalSearchParams<{ apercu?: string }>();
+  const preview = apercu === "1";
+  const hard = preview || getAccess() === "subscription";
+  const canClose = preview || !mustSubscribe() || pro === true;
 
   const close = () =>
     router.canGoBack() ? router.back() : router.replace("/");
@@ -119,7 +122,9 @@ export default function PaywallScreen() {
         >
           {canClose ? (
             <Pressable onPress={close} hitSlop={12} style={styles.close}>
-              <Text style={styles.closeText}>Plus tard</Text>
+              <Text style={styles.closeText}>
+                {preview ? "Fermer l’aperçu" : "Plus tard"}
+              </Text>
             </Pressable>
           ) : (
             <Pressable

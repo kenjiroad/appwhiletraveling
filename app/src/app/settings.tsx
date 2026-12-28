@@ -84,7 +84,10 @@ export default function SettingsScreen() {
       <Aurora warmth={0.2} />
       <SafeAreaView style={{ flex: 1 }}>
         <ScrollView contentContainerStyle={styles.content}>
-          <Serif>Réglages</Serif>
+          {/* Hidden, to test build 6: a long press on the title replays the onboarding without saving anything. */}
+          <Pressable onLongPress={() => router.replace('/onboarding?apercu=1')} delayLongPress={1500} accessible={false}>
+            <Serif>Réglages</Serif>
+          </Pressable>
 
           <Glass style={{ gap: 18 }}>
             <View style={styles.row}>
