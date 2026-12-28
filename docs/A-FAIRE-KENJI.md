@@ -65,6 +65,8 @@ Ta liste perso, dans l'ordre. Je la mets à jour à chaque étape.
       puis tout parcourir : l'essai des 5 pompes, la sonnerie, « Je m'engage », le paywall avec les vrais prix
 - [ ] Écouter les 8 sonneries (Réglages de l'app) et me dire si un son est à refaire
 - [ ] Bouton « Tester dans 1 min » : vérifier que le réveil sonne avec la sonnerie choisie
+- [ ] Mentions légales (doc 31) : donner à Claude ton adresse, un contact direct (téléphone ou formulaire) et ton statut/SIRET,
+      ou les écrire toi-même dans `docs/legal/index.html`
 - [ ] App Store Connect → nouvelle version **1.1** → textes du doc 23 §10 → envoyer à Apple
 
 ## 🆓 Passage au freemium (16/12)
